@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="Style_health_fill"]
+bg_color = Color(0.85, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_cooldown_fill"]
+bg_color = Color(1, 0.55, 0.1, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Margin" type="MarginContainer" parent="."]
+offset_right = 320.0
+offset_bottom = 160.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+
+[node name="HealthLabel" type="Label" parent="Margin/VBox"]
+text = "Health: 100 / 100"
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/VBox"]
+custom_minimum_size = Vector2(260, 22)
+theme_override_styles/fill = SubResource("Style_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="AbilityLabel" type="Label" parent="Margin/VBox"]
+text = "Fire Bolt: Ready"
+
+[node name="CooldownBar" type="ProgressBar" parent="Margin/VBox"]
+custom_minimum_size = Vector2(260, 12)
+theme_override_styles/fill = SubResource("Style_cooldown_fill")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="ControlsHint" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -44.0
+offset_right = 720.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "WASD move  ·  Space jump  ·  Mouse look  ·  Left click / Q: Fire Bolt  ·  Esc: free mouse"
