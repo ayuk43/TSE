@@ -21,6 +21,8 @@ theme_override_constants/margin_top = 20
 
 [node name="HealthLabel" type="Label" parent="Margin/VBox"]
 text = "Health: 100 / 100"
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
 
 [node name="HealthBar" type="ProgressBar" parent="Margin/VBox"]
 custom_minimum_size = Vector2(260, 22)
@@ -30,6 +32,8 @@ show_percentage = false
 
 [node name="AbilityLabel" type="Label" parent="Margin/VBox"]
 text = "Fire Bolt: Ready"
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
 
 [node name="CooldownBar" type="ProgressBar" parent="Margin/VBox"]
 custom_minimum_size = Vector2(260, 12)
@@ -48,4 +52,6 @@ offset_top = -44.0
 offset_right = 720.0
 offset_bottom = -16.0
 grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
 text = "WASD move  ·  Space jump  ·  Mouse look  ·  Left click / Q: Fire Bolt  ·  Esc: free mouse"

@@ -5,6 +5,12 @@ extends CharacterBody3D
 
 @export_group("Movement")
 @export var move_speed: float = 6.0
+## How quickly you reach move_speed on the ground (m/s per second). 45 = ~0.13 s.
+@export var acceleration: float = 45.0
+## How quickly you stop on the ground when no key is held. 55 = ~0.11 s.
+@export var deceleration: float = 55.0
+## Acceleration while airborne. Lower = jumps keep their momentum more.
+@export var air_control: float = 12.0
 @export var jump_velocity: float = 5.5
 @export var turn_speed: float = 12.0
 
@@ -70,13 +76,21 @@ func _physics_process(delta: float) -> void:
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = Vector3(input_dir.x, 0.0, input_dir.y).rotated(Vector3.UP, _camera_pivot.rotation.y)
 
-	if direction != Vector3.ZERO:
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
-		_turn_model_toward(direction, delta)
+	# Ease the horizontal velocity toward the target instead of snapping to it.
+	var target_velocity: Vector3 = direction * move_speed
+	var rate: float
+	if not is_on_floor():
+		rate = air_control
+	elif direction != Vector3.ZERO:
+		rate = acceleration
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, move_speed)
-		velocity.z = move_toward(velocity.z, 0.0, move_speed)
+		rate = deceleration
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(target_velocity, rate * delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+
+	if direction != Vector3.ZERO:
+		_turn_model_toward(direction, delta)
 
 	move_and_slide()
 

@@ -2,27 +2,96 @@
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://scenes/fire_bolt.tscn" id="2_bolt"]
+[ext_resource type="Script" path="res://scripts/player_animator.gd" id="3_animator"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 0.4
 height = 1.8
 
-[sub_resource type="StandardMaterial3D" id="Mat_body"]
-albedo_color = Color(0.25, 0.45, 0.9, 1)
+[sub_resource type="SphereShape3D" id="Shape_camera"]
+radius = 0.3
 
-[sub_resource type="CapsuleMesh" id="Mesh_body"]
-material = SubResource("Mat_body")
-radius = 0.4
-height = 1.8
+[sub_resource type="StandardMaterial3D" id="Mat_suit"]
+albedo_color = Color(0.1, 0.5, 0.55, 1)
 
-[sub_resource type="StandardMaterial3D" id="Mat_visor"]
-albedo_color = Color(1, 0.8, 0.3, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.13, 0.14, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pale"]
+albedo_color = Color(0.92, 0.88, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_accent"]
+albedo_color = Color(1, 0.55, 0.15, 1)
 emission_enabled = true
-emission = Color(1, 0.6, 0.2, 1)
+emission = Color(1, 0.45, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="Mesh_pelvis"]
+material = SubResource("Mat_dark")
+size = Vector3(0.32, 0.16, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_belt"]
+material = SubResource("Mat_accent")
+size = Vector3(0.36, 0.05, 0.23)
+
+[sub_resource type="BoxMesh" id="Mesh_waist"]
+material = SubResource("Mat_suit")
+size = Vector3(0.32, 0.16, 0.19)
+
+[sub_resource type="BoxMesh" id="Mesh_chest"]
+material = SubResource("Mat_suit")
+size = Vector3(0.44, 0.3, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_emblem"]
+material = SubResource("Mat_accent")
+size = Vector3(0.1, 0.1, 0.02)
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = SubResource("Mat_pale")
+radius = 0.14
+height = 0.3
 
 [sub_resource type="BoxMesh" id="Mesh_visor"]
-material = SubResource("Mat_visor")
-size = Vector3(0.5, 0.15, 0.2)
+material = SubResource("Mat_accent")
+size = Vector3(0.2, 0.055, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_crest"]
+material = SubResource("Mat_suit")
+size = Vector3(0.04, 0.07, 0.24)
+
+[sub_resource type="SphereMesh" id="Mesh_shoulder"]
+material = SubResource("Mat_suit")
+radius = 0.085
+height = 0.17
+
+[sub_resource type="CapsuleMesh" id="Mesh_upper_arm"]
+material = SubResource("Mat_suit")
+radius = 0.065
+height = 0.3
+
+[sub_resource type="CapsuleMesh" id="Mesh_forearm"]
+material = SubResource("Mat_dark")
+radius = 0.058
+height = 0.28
+
+[sub_resource type="SphereMesh" id="Mesh_hand"]
+material = SubResource("Mat_pale")
+radius = 0.062
+height = 0.124
+
+[sub_resource type="CapsuleMesh" id="Mesh_thigh"]
+material = SubResource("Mat_suit")
+radius = 0.085
+height = 0.44
+
+[sub_resource type="CapsuleMesh" id="Mesh_shin"]
+material = SubResource("Mat_dark")
+radius = 0.075
+height = 0.42
+
+[sub_resource type="BoxMesh" id="Mesh_foot"]
+material = SubResource("Mat_dark")
+size = Vector3(0.13, 0.08, 0.24)
 
 [node name="Player" type="CharacterBody3D" groups=["player"]]
 collision_layer = 2
@@ -35,14 +104,132 @@ position = Vector3(0, 0.9, 0)
 shape = SubResource("Shape_body")
 
 [node name="Model" type="Node3D" parent="."]
+script = ExtResource("3_animator")
 
-[node name="Body" type="MeshInstance3D" parent="Model"]
-position = Vector3(0, 0.9, 0)
-mesh = SubResource("Mesh_body")
+[node name="Hips" type="Node3D" parent="Model"]
+position = Vector3(0, 0.92, 0)
 
-[node name="Visor" type="MeshInstance3D" parent="Model"]
-position = Vector3(0, 1.45, -0.32)
+[node name="Pelvis" type="MeshInstance3D" parent="Model/Hips"]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("Mesh_pelvis")
+
+[node name="Belt" type="MeshInstance3D" parent="Model/Hips"]
+position = Vector3(0, 0.1, 0)
+mesh = SubResource("Mesh_belt")
+
+[node name="Torso" type="Node3D" parent="Model/Hips"]
+position = Vector3(0, 0.1, 0)
+
+[node name="Waist" type="MeshInstance3D" parent="Model/Hips/Torso"]
+position = Vector3(0, 0.08, 0)
+mesh = SubResource("Mesh_waist")
+
+[node name="Chest" type="MeshInstance3D" parent="Model/Hips/Torso"]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("Mesh_chest")
+
+[node name="Emblem" type="MeshInstance3D" parent="Model/Hips/Torso"]
+position = Vector3(0, 0.32, -0.125)
+mesh = SubResource("Mesh_emblem")
+
+[node name="Head" type="Node3D" parent="Model/Hips/Torso"]
+position = Vector3(0, 0.47, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Model/Hips/Torso/Head"]
+position = Vector3(0, 0.16, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Visor" type="MeshInstance3D" parent="Model/Hips/Torso/Head"]
+position = Vector3(0, 0.18, -0.12)
 mesh = SubResource("Mesh_visor")
+
+[node name="Crest" type="MeshInstance3D" parent="Model/Hips/Torso/Head"]
+position = Vector3(0, 0.3, 0.02)
+mesh = SubResource("Mesh_crest")
+
+[node name="ShoulderL" type="Node3D" parent="Model/Hips/Torso"]
+position = Vector3(-0.29, 0.4, 0)
+
+[node name="Pad" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderL"]
+mesh = SubResource("Mesh_shoulder")
+
+[node name="UpperArm" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderL"]
+position = Vector3(0, -0.13, 0)
+mesh = SubResource("Mesh_upper_arm")
+
+[node name="ElbowL" type="Node3D" parent="Model/Hips/Torso/ShoulderL"]
+position = Vector3(0, -0.27, 0)
+
+[node name="Forearm" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderL/ElbowL"]
+position = Vector3(0, -0.12, 0)
+mesh = SubResource("Mesh_forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderL/ElbowL"]
+position = Vector3(0, -0.27, 0)
+mesh = SubResource("Mesh_hand")
+
+[node name="ShoulderR" type="Node3D" parent="Model/Hips/Torso"]
+position = Vector3(0.29, 0.4, 0)
+
+[node name="Pad" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderR"]
+mesh = SubResource("Mesh_shoulder")
+
+[node name="UpperArm" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderR"]
+position = Vector3(0, -0.13, 0)
+mesh = SubResource("Mesh_upper_arm")
+
+[node name="ElbowR" type="Node3D" parent="Model/Hips/Torso/ShoulderR"]
+position = Vector3(0, -0.27, 0)
+
+[node name="Forearm" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderR/ElbowR"]
+position = Vector3(0, -0.12, 0)
+mesh = SubResource("Mesh_forearm")
+
+[node name="Hand" type="MeshInstance3D" parent="Model/Hips/Torso/ShoulderR/ElbowR"]
+position = Vector3(0, -0.27, 0)
+mesh = SubResource("Mesh_hand")
+
+[node name="HipL" type="Node3D" parent="Model/Hips"]
+position = Vector3(-0.11, 0, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Model/Hips/HipL"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_thigh")
+
+[node name="KneeL" type="Node3D" parent="Model/Hips/HipL"]
+position = Vector3(0, -0.42, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Hips/HipL/KneeL"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_shin")
+
+[node name="AnkleL" type="Node3D" parent="Model/Hips/HipL/KneeL"]
+position = Vector3(0, -0.42, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="Model/Hips/HipL/KneeL/AnkleL"]
+position = Vector3(0, -0.04, -0.05)
+mesh = SubResource("Mesh_foot")
+
+[node name="HipR" type="Node3D" parent="Model/Hips"]
+position = Vector3(0.11, 0, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Model/Hips/HipR"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_thigh")
+
+[node name="KneeR" type="Node3D" parent="Model/Hips/HipR"]
+position = Vector3(0, -0.42, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Hips/HipR/KneeR"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_shin")
+
+[node name="AnkleR" type="Node3D" parent="Model/Hips/HipR/KneeR"]
+position = Vector3(0, -0.42, 0)
+
+[node name="Foot" type="MeshInstance3D" parent="Model/Hips/HipR/KneeR/AnkleR"]
+position = Vector3(0, -0.04, -0.05)
+mesh = SubResource("Mesh_foot")
 
 [node name="CameraPivot" type="Node3D" parent="."]
 position = Vector3(0, 1.5, 0)
@@ -50,6 +237,7 @@ position = Vector3(0, 1.5, 0)
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
 rotation = Vector3(-0.3, 0, 0)
 collision_mask = 1
+shape = SubResource("Shape_camera")
 spring_length = 5.0
 margin = 0.2
 

@@ -15,6 +15,7 @@ var _is_down: bool = false
 
 @onready var _model: Node3D = $Model
 @onready var _label: Label3D = $HealthLabel
+@onready var _collision: CollisionShape3D = $CollisionShape3D
 
 
 func _ready() -> void:
@@ -54,6 +55,9 @@ func _wobble() -> void:
 func _knock_down() -> void:
 	_is_down = true
 	_label.text = "Defeated!"
+	# Let shots pass through while lying down. "Deferred" waits until the
+	# physics step is finished, because changing collision mid-hit is an error.
+	_collision.set_deferred("disabled", true)
 	_restart_motion_tween()
 	_motion_tween.tween_property(_model, "rotation:x", deg_to_rad(-85.0), 0.4) \
 		.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -66,6 +70,7 @@ func _knock_down() -> void:
 func _reset() -> void:
 	health = max_health
 	_is_down = false
+	_collision.set_deferred("disabled", false)
 	_update_label()
 
 
