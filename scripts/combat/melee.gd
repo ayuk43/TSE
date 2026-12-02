@@ -3,7 +3,9 @@ class_name Melee
 ## eruptions. Moves call these to find targets, then build and deliver their
 ## own Hit for each one.
 
-const TARGET_MASK: int = 2 | 4  ## Physics layers "Player" and "Targets".
+## Physics layers "Player", "Targets" and "Terrain" (ice walls and other
+## created objects that attacks can break).
+const TARGET_MASK: int = 2 | 4 | 16
 const WALL_MASK: int = 1        ## Physics layer "World".
 
 
@@ -25,8 +27,9 @@ static func find_targets(exclude_body: CollisionObject3D, center: Vector3, radiu
 		if target == null or target == exclude_body or target in found or not target.has_method("receive_hit"):
 			continue
 		var ray := PhysicsRayQueryParameters3D.create(line_from, target.global_position + Vector3.UP * 1.0, WALL_MASK)
-		if not space.intersect_ray(ray).is_empty():
-			continue  # A wall or block is in the way.
+		var blocker: Dictionary = space.intersect_ray(ray)
+		if not blocker.is_empty() and blocker.collider != target:
+			continue  # A wall or block is in the way (terrain can be hit itself).
 		found.append(target)
 	return found
 

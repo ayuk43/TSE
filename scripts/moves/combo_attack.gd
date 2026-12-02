@@ -9,6 +9,8 @@ extends Move
 @export var knockback: Array[float] = [1.0, 1.0, 6.0]  ## m/s
 @export var reach: float = 1.1   ## How far in front the hit area sits (m).
 @export var radius: float = 0.9  ## Size of the hit area (m).
+## Colour of a small splash where each hit lands (fully transparent = none).
+@export var impact_color: Color = Color(1, 1, 1, 0)
 
 
 func setup(owner_fighter: Player) -> void:
@@ -48,3 +50,5 @@ func _on_hit_frame(index: int) -> void:
 		hit.is_finisher = index == 2
 		_add_to_hit(hit, index)
 		Hit.deliver(target, hit)
+		if impact_color.a > 0.0:
+			Vfx.burst(fighter, target.global_position + Vector3.UP * 1.2, 0.5 if index < 2 else 0.8, impact_color, 0.2)

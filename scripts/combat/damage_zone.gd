@@ -18,6 +18,11 @@ var blocks_projectiles: bool = false:
 		blocks_projectiles = value
 		collision_layer = SHIELD_LAYER if value else 0
 
+## Fire zones (Blazing Guard, Flame Jet trail) melt frozen floor this close.
+var melt_radius: float = 0.0
+## Burning ground can be put out by water (DamageZone.extinguish_in_sphere).
+var is_burning_ground: bool = false
+
 var _age: float = 0.0
 var _last_hit: Dictionary = {}  # target -> time of its last tick
 
@@ -41,11 +46,24 @@ static func create(near: Node, shape: Shape3D, world_position: Vector3, owner_bo
 	return zone
 
 
+## Water puts out burning ground whose centre is inside this sphere.
+static func extinguish_in_sphere(near: Node, center: Vector3, radius: float) -> void:
+	for node: Node in near.get_tree().get_nodes_in_group(&"burning_ground"):
+		var zone := node as DamageZone
+		if zone and not zone.is_queued_for_deletion() and zone.global_position.distance_to(center) <= radius:
+			Vfx.burst(zone, zone.global_position, 0.8, Color(0.9, 0.9, 0.9), 0.4)  # A puff of steam.
+			zone.queue_free()
+
+
 func _physics_process(delta: float) -> void:
 	_age += delta
 	if _age >= lifetime:
 		queue_free()
 		return
+	if is_burning_ground and not is_in_group(&"burning_ground"):
+		add_to_group(&"burning_ground")
+	if melt_radius > 0.0:
+		FrozenFloor.melt_in_sphere(self, global_position, melt_radius)
 	for body: Node3D in get_overlapping_bodies():
 		if body == owner_fighter or not body.has_method("receive_hit"):
 			continue

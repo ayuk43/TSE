@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://abilities/nerissa/tidal_orb.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="Shape_orb"]
+radius = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_water"]
+transparency = 1
+albedo_color = Color(0.25, 0.6, 1, 0.8)
+emission_enabled = true
+emission = Color(0.15, 0.45, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="SphereMesh" id="Mesh_orb"]
+material = SubResource("Mat_water")
+radius = 0.4
+height = 0.8
+
+[node name="TidalOrb" type="Area3D"]
+collision_layer = 0
+collision_mask = 14
+script = ExtResource("1_script")
+speed = 16.0
+damage = 20.0
+lifetime = 4.0
+explosion_radius = 0.0
+push = 2.0
+impact_color = Color(0.55, 0.8, 1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_orb")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_orb")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+light_color = Color(0.4, 0.7, 1, 1)
+light_energy = 1.5
+omni_range = 3.0

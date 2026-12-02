@@ -35,6 +35,16 @@ func take_damage(amount: float) -> float:
 	return from_shield + removed
 
 
+## Adds health (not above max). Returns how much was actually healed.
+func heal(amount: float) -> float:
+	if is_dead or amount <= 0.0:
+		return 0.0
+	var healed: float = minf(amount, max_health - current)
+	current += healed
+	changed.emit()
+	return healed
+
+
 ## Raises the shield to at least `amount` (shields don't stack up).
 func grant_shield(amount: float) -> void:
 	shield = maxf(shield, amount)

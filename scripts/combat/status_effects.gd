@@ -18,6 +18,24 @@ func apply(effect: StatusEffect) -> void:
 	changed.emit()
 
 
+## Applies a hit's status effects, plus element rules: water washes off Burn.
+## Fighters and dummies call this from receive_hit().
+func apply_hit(hit: Hit) -> void:
+	if hit.element == CharacterLook.Element.WATER:
+		remove(&"burn")
+	for effect: StatusEffect in hit.effects:
+		apply(effect)
+
+
+## Ends one effect early (does nothing if it isn't active).
+func remove(id: StringName) -> void:
+	if not _active.has(id):
+		return
+	(_active[id] as StatusEffect).on_removed(get_parent())
+	_active.erase(id)
+	changed.emit()
+
+
 func has(id: StringName) -> bool:
 	return _active.has(id)
 

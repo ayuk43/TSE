@@ -21,6 +21,7 @@ func _perform() -> void:
 	_ring.tick_interval = hit_interval
 	_ring.lifetime = duration
 	_ring.blocks_projectiles = true
+	_ring.melt_radius = radius
 	_add_visual(_ring)
 
 

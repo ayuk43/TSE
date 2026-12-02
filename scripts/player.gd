@@ -26,6 +26,9 @@ signal fighter_changed
 ## Movement speed during combo swings, as a fraction of move_speed.
 @export var attack_move_factor: float = 0.35
 
+## Grip on frozen floor, as a fraction of normal acceleration (lower = slipperier).
+@export var ice_grip: float = 0.15
+
 @export_group("Block (Ctrl)")
 ## Damage taken while blocking, as a fraction (0.3 = takes 70% less).
 @export var block_damage_factor: float = 0.3
@@ -204,6 +207,8 @@ func _physics_process(delta: float) -> void:
 		rate = acceleration
 	else:
 		rate = deceleration
+	if is_on_floor() and is_on_ice():
+		rate *= ice_grip  # Frozen floor: slow to start, slow to stop.
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(target_velocity, rate * delta)
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
@@ -266,10 +271,13 @@ func _update_action(delta: float) -> void:
 func receive_hit(hit: Hit) -> float:
 	if is_knocked_out:
 		return 0.0
+	for move: Move in moves:
+		if move.has_method("blocks_hit") and move.blocks_hit(hit):
+			Vfx.burst(self, global_position + Vector3.UP * 1.2, 0.5, Vfx.ICE, 0.15)
+			return 0.0  # e.g. Frost Dome stops attacks from outside.
 	var amount: float = hit.damage * damage_taken_multiplier()
 	var taken: float = health.take_damage(amount)  # May knock out or revive (see _on_died).
-	for effect: StatusEffect in hit.effects:
-		status_effects.apply(effect)
+	status_effects.apply_hit(hit)
 	if not hit.is_damage_over_time:
 		velocity += hit.knockback * (block_knockback_factor if is_blocking else 1.0)
 	energy.add(taken * stats.energy_per_damage_taken)
@@ -290,7 +298,19 @@ func on_hit_landed(damage_dealt: float, target: Node = null, hit: Hit = null) ->
 		return
 	for move: Move in moves:
 		if move.has_method("on_owner_hit"):
-			move.on_owner_hit(target, hit)
+			move.on_owner_hit(target, hit, damage_dealt)
+
+
+## Heals this fighter and shows a green number. Returns the amount healed.
+func heal(amount: float) -> float:
+	var healed: float = health.heal(amount)
+	DamageNumber.spawn(self, global_position + Vector3.UP * 1.9, healed, DamageNumber.HEAL_COLOR, false, "+")
+	return healed
+
+
+## True while standing on frozen floor (slippery; Current Glide is faster).
+func is_on_ice() -> bool:
+	return FrozenFloor.is_on_ice(self)
 
 
 ## All outgoing damage is multiplied by this (passives such as Burning Spirit).

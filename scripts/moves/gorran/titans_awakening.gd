@@ -44,7 +44,7 @@ func damage_taken_multiplier() -> float:
 
 
 ## Called by the Player for each of Gorran's hits that lands.
-func on_owner_hit(target: Node, _hit: Hit) -> void:
+func on_owner_hit(target: Node, _hit: Hit, _damage_dealt: float = 0.0) -> void:
 	if not is_active() or not is_instance_valid(target) or not target is Node3D:
 		return
 	var spot: Vector3 = (target as Node3D).global_position

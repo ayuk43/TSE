@@ -4,6 +4,9 @@ class_name Vfx
 
 const FIRE := Color(1.0, 0.45, 0.1)
 const FIRE_LIGHT := Color(1.0, 0.75, 0.3)
+const WATER := Color(0.2, 0.55, 1.0)
+const WATER_LIGHT := Color(0.55, 0.8, 1.0)
+const ICE := Color(0.72, 0.9, 1.0)
 const EARTH := Color(0.55, 0.36, 0.18)
 const EARTH_LIGHT := Color(0.85, 0.66, 0.4)
 
@@ -90,6 +93,50 @@ static func column(near: Node, world_position: Vector3, radius: float, height: f
 	tween.tween_property(material, "albedo_color:a", 0.0, duration).set_delay(duration * 0.3)
 	tween.tween_property(light, "light_energy", 0.0, duration)
 	tween.chain().tween_callback(pillar.queue_free)
+
+
+## A straight glowing rope from `a` to `b` that fades (water whips, lashes).
+static func beam(near: Node, a: Vector3, b: Vector3, thickness: float, color: Color, duration: float = 0.25) -> void:
+	var length: float = maxf(a.distance_to(b), 0.05)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = thickness
+	mesh.bottom_radius = thickness
+	mesh.height = length
+	var rope := MeshInstance3D.new()
+	rope.mesh = mesh
+	rope.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := glow_material(color, 0.8)
+	rope.material_override = material
+	_add(near, rope, (a + b) * 0.5)
+	# Point the cylinder (which runs along Y) from a to b.
+	var axis: Vector3 = (b - a).normalized()
+	var side: Vector3 = axis.cross(Vector3.UP)
+	if side.length() < 0.01:
+		side = Vector3.RIGHT
+	rope.global_basis = Basis(side.normalized(), axis, side.normalized().cross(axis)).orthonormalized()
+	var tween := rope.create_tween()
+	tween.tween_property(material, "albedo_color:a", 0.0, duration)
+	tween.tween_callback(rope.queue_free)
+
+
+## An ice spike that bursts up out of the floor, then shatters after `duration`.
+static func ice_spike(near: Node, world_position: Vector3, height: float = 1.3, duration: float = 1.5) -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.0
+	mesh.bottom_radius = 0.28
+	mesh.height = height
+	mesh.radial_segments = 5
+	var spike := MeshInstance3D.new()
+	spike.mesh = mesh
+	spike.material_override = glow_material(ICE, 0.85)
+	_add(near, spike, world_position + Vector3.UP * height * 0.5)
+	spike.rotation = Vector3(randf_range(-0.25, 0.25), randf() * TAU, randf_range(-0.25, 0.25))
+	spike.scale = Vector3(1.0, 0.05, 1.0)
+	var tween := spike.create_tween()
+	tween.tween_property(spike, "scale", Vector3.ONE, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	tween.tween_interval(duration)
+	tween.tween_callback(func() -> void: debris(spike, spike.global_position, ICE, 4, 0.18, 0.8))
+	tween.tween_callback(spike.queue_free)
 
 
 ## A flat glowing strip on the ground from `a` to `b` (fire trails).

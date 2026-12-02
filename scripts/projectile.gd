@@ -66,6 +66,8 @@ func _on_area_entered(area: Area3D) -> void:
 func _explode() -> void:
 	var center: Vector3 = global_position
 	Vfx.burst(self, center, explosion_radius)
+	if is_instance_valid(attacker) and "stats" in attacker and attacker.stats.element == CharacterLook.Element.FIRE:
+		FrozenFloor.melt_in_sphere(self, center, explosion_radius)  # Fire melts ice.
 	for target: Node3D in Melee.find_targets(self, center, explosion_radius, center):
 		if target == attacker:
 			continue

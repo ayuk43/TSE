@@ -7,13 +7,14 @@ const NORMAL_COLOR := Color(1.0, 0.96, 0.85)
 const BIG_COLOR := Color(1.0, 0.62, 0.15)
 const PLAYER_HURT_COLOR := Color(1.0, 0.3, 0.3)
 const DOT_COLOR := Color(1.0, 0.55, 0.2)  ## Burn ticks and other damage over time.
+const HEAL_COLOR := Color(0.35, 1.0, 0.45)
 
 
-static func spawn(near: Node, world_position: Vector3, amount: float, color: Color = NORMAL_COLOR, big: bool = false) -> void:
+static func spawn(near: Node, world_position: Vector3, amount: float, color: Color = NORMAL_COLOR, big: bool = false, prefix: String = "") -> void:
 	if amount <= 0.0 or not near.is_inside_tree():
 		return
 	var number := DamageNumber.new()
-	number.text = str(roundi(amount))
+	number.text = prefix + str(roundi(amount))
 	number.modulate = color
 	number.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	number.no_depth_test = true   # Always visible, even behind the target.

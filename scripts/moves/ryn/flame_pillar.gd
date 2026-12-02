@@ -19,6 +19,7 @@ func _perform() -> void:
 	if not await wait(delay):
 		return
 	Vfx.column(fighter, spot, radius, 4.0)
+	FrozenFloor.melt_in_sphere(fighter, spot, radius)
 	var center: Vector3 = spot + Vector3.UP * 1.0
 	for target: Node3D in Melee.find_targets(fighter, center, radius, center):
 		var hit := Hit.new(scaled(damage), fighter, Melee.push_away(spot, target, push, launch, aim))

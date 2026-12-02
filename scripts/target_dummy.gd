@@ -44,8 +44,7 @@ func receive_hit(hit: Hit) -> float:
 	if _is_down:
 		return 0.0
 	var taken: float = health.take_damage(hit.damage)
-	for effect: StatusEffect in hit.effects:
-		status_effects.apply(effect)
+	status_effects.apply_hit(hit)
 	if hit.is_damage_over_time:
 		# Burn ticks etc.: small orange number, no flinch or push.
 		DamageNumber.spawn(self, global_position + Vector3.UP * 1.4, taken, DamageNumber.DOT_COLOR)
@@ -78,7 +77,8 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Slide to a stop after a push...
-	var flat := Vector3(velocity.x, 0.0, velocity.z).move_toward(Vector3.ZERO, friction * delta)
+	var grip: float = 0.15 if FrozenFloor.is_on_ice(self) else 1.0  # Frozen floor: slides further.
+	var flat := Vector3(velocity.x, 0.0, velocity.z).move_toward(Vector3.ZERO, friction * grip * delta)
 	# ...and after a while, walk back home.
 	_since_hit += delta
 	var to_home: Vector3 = _home - global_position

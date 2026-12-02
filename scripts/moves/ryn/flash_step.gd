@@ -66,3 +66,5 @@ func _finish() -> void:
 	trail.burn_stacks_per_tick = 1
 	trail.tick_interval = trail_burn_interval
 	trail.lifetime = trail_lifetime
+	trail.is_burning_ground = true
+	trail.melt_radius = flat.length() * 0.5

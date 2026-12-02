@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/fighters/ryn.tres" id="5_stats"]
 [ext_resource type="Resource" path="res://data/fighters/gorran.tres" id="11_gorran"]
 [ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="12_stats_script"]
+[ext_resource type="Resource" path="res://characters/nerissa/nerissa.tres" id="13_nerissa"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="6_health"]
 [ext_resource type="Script" path="res://scripts/combat/energy.gd" id="7_energy"]
 [ext_resource type="Script" path="res://scripts/combat/cooldowns.gd" id="8_cooldowns"]
@@ -135,7 +136,7 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_script")
 stats = ExtResource("5_stats")
-training_roster = Array[ExtResource("12_stats_script")]([ExtResource("5_stats"), ExtResource("11_gorran")])
+training_roster = Array[ExtResource("12_stats_script")]([ExtResource("5_stats"), ExtResource("11_gorran"), ExtResource("13_nerissa")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)

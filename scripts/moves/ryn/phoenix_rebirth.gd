@@ -65,6 +65,7 @@ func _land(spot: Vector3) -> void:
 	Vfx.burst(fighter, spot + Vector3.UP * 0.8, 1.6, Vfx.FIRE, 0.45)
 	Vfx.column(fighter, spot, 1.0, 3.0, Vfx.FIRE_LIGHT, 0.5)
 	Vfx.ground_circle(fighter, spot, radius, Vfx.FIRE, 0.6, 0.6)
+	FrozenFloor.melt_in_sphere(fighter, spot, radius)
 	var center: Vector3 = spot + Vector3.UP * 1.0
 	for target: Node3D in Melee.find_targets(fighter, center, radius, center):
 		var hit := Hit.new(scaled(damage), fighter, Melee.push_away(spot, target, push, launch, fighter.aim_direction()))
