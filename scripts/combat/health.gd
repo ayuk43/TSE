@@ -10,6 +10,8 @@ signal died
 @export var max_health: float = 100.0
 
 var current: float = 0.0
+## Extra hit points on top of health, used up first (e.g. Gorran's Bedrock).
+var shield: float = 0.0
 var is_dead: bool:
 	get:
 		return current <= 0.0
@@ -19,21 +21,30 @@ func _ready() -> void:
 	current = max_health
 
 
-## Removes health and returns how much was actually removed.
+## Removes shield first, then health. Returns the total damage absorbed.
 func take_damage(amount: float) -> float:
 	if is_dead or amount <= 0.0:
 		return 0.0
-	var removed: float = minf(amount, current)
+	var from_shield: float = minf(amount, shield)
+	shield -= from_shield
+	var removed: float = minf(amount - from_shield, current)
 	current -= removed
 	changed.emit()
 	if is_dead:
 		died.emit()
-	return removed
+	return from_shield + removed
+
+
+## Raises the shield to at least `amount` (shields don't stack up).
+func grant_shield(amount: float) -> void:
+	shield = maxf(shield, amount)
+	changed.emit()
 
 
 ## Back to full health.
 func reset() -> void:
 	current = max_health
+	shield = 0.0
 	changed.emit()
 
 

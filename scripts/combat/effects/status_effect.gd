@@ -35,6 +35,16 @@ func label() -> String:
 	return ""
 
 
+## Movement speed multiplier while active (1 = unaffected, 0 = can't move).
+func speed_factor() -> float:
+	return 1.0
+
+
+## True if the target can't use moves while this is active (e.g. Stun).
+func prevents_actions() -> bool:
+	return false
+
+
 ## Stack count (effects without stacks count as 1).
 func stack_count() -> int:
 	return 1

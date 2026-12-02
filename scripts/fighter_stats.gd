@@ -13,6 +13,8 @@ extends Resource
 @export_group("Body")
 @export var max_health: float = 100.0
 @export var move_speed: float = 6.0  ## Metres per second.
+## Visual size of the model (1 = normal). Collision stays the same size.
+@export var body_scale: float = 1.0
 
 @export_group("Moves")
 ## The scene holding this fighter's eight moves (see scenes/fighters/).

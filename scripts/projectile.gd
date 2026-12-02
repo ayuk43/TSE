@@ -11,6 +11,11 @@ extends Area3D
 ## 0 = hit only the target touched. Above 0 = explode and hit everything in this radius.
 @export var explosion_radius: float = 2.0
 @export var explosion_push: float = 3.0  ## Knockback from the explosion (m/s).
+## Knockback on a direct hit (m/s), used when there is no explosion.
+@export var push: float = 0.0
+## Spins the child named "Mesh" (radians per second), e.g. a rolling boulder.
+@export var spin_speed: float = 0.0
+@export var impact_color: Color = Color(1.0, 0.75, 0.3)
 
 var direction: Vector3 = Vector3.FORWARD  # Set by whoever spawns the projectile.
 var attacker: Node3D = null  # Set by whoever spawns it; gets the energy for hits.
@@ -26,6 +31,10 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	global_position += direction * speed * delta
+	if spin_speed != 0.0 and has_node("Mesh"):
+		# Roll forward: spin around the axis pointing to the side of travel.
+		var side: Vector3 = direction.cross(Vector3.UP).normalized()
+		$Mesh.rotate(side, -spin_speed * delta)
 	_age += delta
 	if _age >= lifetime:
 		queue_free()
@@ -38,7 +47,8 @@ func _on_body_entered(body: Node3D) -> void:
 	if explosion_radius > 0.0:
 		_explode()
 	else:
-		Hit.deliver(body, Hit.new(damage, attacker))
+		Vfx.burst(self, global_position, 0.7, impact_color, 0.2)
+		Hit.deliver(body, Hit.new(damage, attacker, direction * push))
 	queue_free()
 
 
@@ -49,7 +59,7 @@ func _on_area_entered(area: Area3D) -> void:
 	if (area as DamageZone).owner_fighter == attacker:
 		return
 	_has_hit = true
-	Vfx.burst(self, global_position, 0.6, Vfx.FIRE_LIGHT, 0.2)
+	Vfx.burst(self, global_position, 0.6, impact_color, 0.2)
 	queue_free()
 
 

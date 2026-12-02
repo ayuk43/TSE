@@ -25,6 +25,12 @@ func fraction_left(slot: StringName) -> float:
 	return _left.get(slot, 0.0) / _total.get(slot, 1.0)
 
 
+## Every slot ready again (e.g. after switching fighters).
+func clear() -> void:
+	_left.clear()
+	_total.clear()
+
+
 func _physics_process(delta: float) -> void:
 	for slot: StringName in _left:
 		_left[slot] = maxf(_left[slot] - delta, 0.0)

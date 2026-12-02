@@ -4,6 +4,8 @@ class_name Vfx
 
 const FIRE := Color(1.0, 0.45, 0.1)
 const FIRE_LIGHT := Color(1.0, 0.75, 0.3)
+const EARTH := Color(0.55, 0.36, 0.18)
+const EARTH_LIGHT := Color(0.85, 0.66, 0.4)
 
 
 ## A see-through, unlit, glowing material.
@@ -107,3 +109,27 @@ static func ground_strip(near: Node, a: Vector3, b: Vector3, width: float, color
 	var tween := strip.create_tween()
 	tween.tween_property(material, "albedo_color:a", 0.0, duration).set_ease(Tween.EASE_IN)
 	tween.tween_callback(strip.queue_free)
+
+
+## Chunks of rock flung outward that fall and fade (breaking blocks, smashes).
+static func debris(near: Node, world_position: Vector3, color: Color = EARTH, count: int = 8, size: float = 0.25, spread: float = 1.5) -> void:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	for i in count:
+		var mesh := BoxMesh.new()
+		mesh.size = Vector3.ONE * size * randf_range(0.6, 1.3)
+		var chunk := MeshInstance3D.new()
+		chunk.mesh = mesh
+		chunk.material_override = material
+		_add(near, chunk, world_position + Vector3(randf_range(-0.3, 0.3), randf_range(0.0, 0.5), randf_range(-0.3, 0.3)))
+		var out := Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0)).normalized() * spread * randf_range(0.5, 1.0)
+		var peak: Vector3 = chunk.global_position + out * 0.5 + Vector3.UP * randf_range(0.6, 1.4)
+		var land: Vector3 = chunk.global_position + out
+		land.y = world_position.y
+		var tween := chunk.create_tween()
+		tween.tween_property(chunk, "global_position", peak, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		tween.parallel().tween_property(chunk, "rotation", Vector3(randf() * 4.0, randf() * 4.0, randf() * 4.0), 0.6)
+		tween.tween_property(chunk, "global_position", land, 0.35).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tween.tween_property(chunk, "scale", Vector3.ONE * 0.01, 0.4).set_delay(0.3)
+		tween.tween_callback(chunk.queue_free)

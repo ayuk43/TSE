@@ -12,6 +12,7 @@ var _player: Player
 var _energy_fill: StyleBoxFlat
 var _slot_labels: Dictionary = {}  # Move -> Label
 
+@onready var _fighter_label: Label = $Margin/VBox/FighterLabel
 @onready var _health_label: Label = $Margin/VBox/HealthLabel
 @onready var _health_bar: ProgressBar = $Margin/VBox/HealthBar
 @onready var _energy_label: Label = $Margin/VBox/EnergyLabel
@@ -28,10 +29,14 @@ func _ready() -> void:
 	_energy_bar.add_theme_stylebox_override("fill", _energy_fill)
 	if _player:
 		_build_slot_bar.call_deferred()  # After the player has loaded its moves.
+		_player.fighter_changed.connect(_build_slot_bar)
 
 
 ## One three-line label per move: key / name / "Ready" or cooldown.
 func _build_slot_bar() -> void:
+	for old: Node in _slot_bar.get_children():
+		old.queue_free()
+	_slot_labels.clear()
 	for move: Move in _player.moves:
 		var label := Label.new()
 		label.custom_minimum_size = Vector2(112, 0)
@@ -47,8 +52,16 @@ func _process(_delta: float) -> void:
 	if _player == null:
 		return
 
+	var stats: FighterStats = _player.stats
+	var element_name: String = str(CharacterLook.Element.keys()[stats.element]).capitalize()
+	_fighter_label.text = "%s  ·  %s  ·  %s" % [stats.display_name, element_name, stats.role]
+	if _player.training_roster.size() > 1:
+		_fighter_label.text += "   (Tab: switch fighter)"
+
 	var health: Health = _player.health
 	_health_label.text = "Health: %d / %d" % [ceili(health.current), ceili(health.max_health)]
+	if health.shield > 0.0:
+		_health_label.text += "  +%d shield" % ceili(health.shield)
 	_health_bar.max_value = health.max_health
 	_health_bar.value = health.current
 
@@ -69,7 +82,11 @@ func _process(_delta: float) -> void:
 		var status: String = move.hud_status()
 		label.text = "%s\n%s\n%s" % [Move.KEY_NAMES[move.slot], move.move_name, status]
 		var color: Color = READY_COLOR
-		if status.begins_with("ACTIVE") or status.begins_with("Active") or status.begins_with("Rebirth"):
+		var highlighted: bool = false
+		for word: String in ["ACTIVE", "Active", "Rebirth", "Titan", "Shield"]:
+			if status.begins_with(word):
+				highlighted = true
+		if highlighted:
 			color = HIGHLIGHT_COLOR
 		elif move.slot == Move.Slot.ULTIMATE and status == "Ready":
 			color = ENERGY_FULL_COLOR
@@ -86,10 +103,10 @@ func _status_text() -> String:
 	var own_effects: String = _player.status_effects.label_text()
 	if own_effects != "":
 		parts.append(own_effects)
-	var passive: Move = _player.get_move(Move.Slot.PASSIVE)
-	if passive and passive.has_method("is_active") and passive.is_active():
-		parts.append("%s: damage +%d%%" % [passive.move_name, roundi((_player.damage_multiplier() - 1.0) * 100.0)])
-	var ultimate: Move = _player.get_move(Move.Slot.ULTIMATE)
-	if ultimate and ultimate.has_method("is_revive_ready") and ultimate.is_revive_ready():
-		parts.append("Rebirth ready: you'll revive if knocked out")
+	# Any move can report something worth showing (passives, active ultimates...).
+	for move: Move in _player.moves:
+		if move.has_method("status_text"):
+			var text: String = move.status_text()
+			if text != "":
+				parts.append(text)
 	return "  ·  ".join(parts)

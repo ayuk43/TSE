@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_dummy"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
 [ext_resource type="Shader" path="res://shaders/tile_floor.gdshader" id="4_tiles"]
+[ext_resource type="Script" path="res://scripts/breakable_block.gd" id="5_breakable"]
 
 [sub_resource type="Environment" id="Env_main"]
 background_mode = 1
@@ -537,6 +538,7 @@ position = Vector3(0, 1.3, 0)
 shape = SubResource("Shape_11")
 
 [node name="FlankLowNE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(8, 0, -21)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/FlankLowNE"]
@@ -548,6 +550,7 @@ position = Vector3(0, 0.6, 0)
 shape = SubResource("Shape_12")
 
 [node name="FlankLowNW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-8, 0, -21)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/FlankLowNW"]
@@ -559,6 +562,7 @@ position = Vector3(0, 0.6, 0)
 shape = SubResource("Shape_12")
 
 [node name="FlankLowSE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(8, 0, 21)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/FlankLowSE"]
@@ -570,6 +574,7 @@ position = Vector3(0, 0.6, 0)
 shape = SubResource("Shape_12")
 
 [node name="FlankLowSW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-8, 0, 21)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/FlankLowSW"]
@@ -581,6 +586,7 @@ position = Vector3(0, 0.6, 0)
 shape = SubResource("Shape_12")
 
 [node name="OuterLowNE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(25, 0, -10)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/OuterLowNE"]
@@ -592,6 +598,7 @@ position = Vector3(0, 0.7, 0)
 shape = SubResource("Shape_13")
 
 [node name="OuterLowNW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-25, 0, -10)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/OuterLowNW"]
@@ -603,6 +610,7 @@ position = Vector3(0, 0.7, 0)
 shape = SubResource("Shape_13")
 
 [node name="OuterLowSE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(25, 0, 10)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/OuterLowSE"]
@@ -614,6 +622,7 @@ position = Vector3(0, 0.7, 0)
 shape = SubResource("Shape_13")
 
 [node name="OuterLowSW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-25, 0, 10)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/OuterLowSW"]
@@ -625,6 +634,7 @@ position = Vector3(0, 0.7, 0)
 shape = SubResource("Shape_13")
 
 [node name="StepNE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(14.5, 0, -5.5)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/StepNE"]
@@ -636,6 +646,7 @@ position = Vector3(0, 0.5, 0)
 shape = SubResource("Shape_14")
 
 [node name="StepNW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-14.5, 0, -5.5)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/StepNW"]
@@ -647,6 +658,7 @@ position = Vector3(0, 0.5, 0)
 shape = SubResource("Shape_14")
 
 [node name="StepSE" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(14.5, 0, 5.5)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/StepSE"]
@@ -658,6 +670,7 @@ position = Vector3(0, 0.5, 0)
 shape = SubResource("Shape_14")
 
 [node name="StepSW" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-14.5, 0, 5.5)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/StepSW"]
@@ -669,6 +682,7 @@ position = Vector3(0, 0.5, 0)
 shape = SubResource("Shape_14")
 
 [node name="CenterStepEast" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(7.5, 0, 0)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/CenterStepEast"]
@@ -680,6 +694,7 @@ position = Vector3(0, 0.5, 0)
 shape = SubResource("Shape_15")
 
 [node name="CenterStepWest" type="StaticBody3D" parent="Arena/Cover/Low"]
+script = ExtResource("5_breakable")
 position = Vector3(-7.5, 0, 0)
 
 [node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/CenterStepWest"]

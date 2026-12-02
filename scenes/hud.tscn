@@ -12,12 +12,18 @@ bg_color = Color(0.35, 0.75, 1, 1)
 script = ExtResource("1_script")
 
 [node name="Margin" type="MarginContainer" parent="."]
-offset_right = 420.0
+offset_right = 620.0
 offset_bottom = 160.0
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
+
+[node name="FighterLabel" type="Label" parent="Margin/VBox"]
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Fighter"
 
 [node name="HealthLabel" type="Label" parent="Margin/VBox"]
 theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
@@ -71,4 +77,4 @@ offset_bottom = -16.0
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.1, 1)
 theme_override_constants/outline_size = 6
-text = "WASD move  ·  Space jump  ·  Mouse look  ·  T: hurt yourself (training)  ·  Esc: free mouse"
+text = "WASD move  ·  Space jump  ·  Mouse look  ·  T: hurt yourself (training)  ·  Tab: switch fighter (training)  ·  Esc: free mouse"

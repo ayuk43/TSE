@@ -7,6 +7,9 @@ extends CharacterBody3D
 ## nodes. The fighter's numbers come from `stats` (a file in data/fighters/),
 ## and its moves from stats.moves_scene (e.g. scenes/fighters/ryn_moves.tscn).
 
+## Emitted after switching to another fighter (the HUD rebuilds its move bar).
+signal fighter_changed
+
 @export var stats: FighterStats
 
 @export_group("Movement")
@@ -33,6 +36,8 @@ extends CharacterBody3D
 @export var respawn_delay: float = 3.0
 ## Damage the T key deals to yourself (to test low-health effects). Training only.
 @export var training_damage: float = 15.0
+## Fighters the Tab key cycles through (training only, until the selection screen).
+@export var training_roster: Array[FighterStats] = []
 
 var moves: Array[Move] = []
 var is_knocked_out: bool = false
@@ -40,6 +45,7 @@ var is_knocked_out: bool = false
 var action_pose: StringName = &""
 var action_progress: float = 0.0
 
+var _moves_holder: Node = null
 var _moves_by_action: Dictionary = {}  # input action -> Move
 var _action_time: float = 0.0
 var _action_length: float = 0.0
@@ -61,23 +67,35 @@ var _spawn_position: Vector3
 func _ready() -> void:
 	if stats == null:
 		stats = FighterStats.new()  # Safe defaults if no data file is assigned.
-	health.set_max(stats.max_health)
-	move_speed = stats.move_speed
-	_look.element = stats.element
-	_load_moves()
+	_apply_stats()
 	combo.swing_started.connect(func(_index: int) -> void: face(aim_direction()))
 	health.died.connect(_on_died)
 	_spawn_position = global_position
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## Health, speed, outfit, size and moves from `stats`.
+func _apply_stats() -> void:
+	health.set_max(stats.max_health)
+	move_speed = stats.move_speed
+	_look.element = stats.element
+	_model.scale = Vector3.ONE * stats.body_scale
+	_load_moves()
+
+
 func _load_moves() -> void:
+	if _moves_holder:
+		remove_child(_moves_holder)
+		_moves_holder.queue_free()
+		_moves_holder = null
+	moves.clear()
+	_moves_by_action.clear()
 	if stats.moves_scene == null:
 		return
-	var holder: Node = stats.moves_scene.instantiate()
-	holder.name = "Moves"
-	add_child(holder)
-	for child: Node in holder.get_children():
+	_moves_holder = stats.moves_scene.instantiate()
+	_moves_holder.name = "Moves"
+	add_child(_moves_holder)
+	for child: Node in _moves_holder.get_children():
 		if child is Move:
 			var move := child as Move
 			move.setup(self)
@@ -85,6 +103,18 @@ func _load_moves() -> void:
 			var action: StringName = Move.ACTIONS[move.slot]
 			if action != &"":
 				_moves_by_action[action] = move
+
+
+## Switches to another fighter on the spot (training; Tab key). Health, energy,
+## cooldowns and effects start fresh.
+func set_fighter(new_stats: FighterStats) -> void:
+	end_action()
+	status_effects.clear()
+	cooldowns.clear()
+	energy.current = 0.0
+	stats = new_stats
+	_apply_stats()
+	fighter_changed.emit()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,16 +147,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	if event.is_action_pressed("training_self_damage"):
 		take_damage(training_damage)
+	elif event.is_action_pressed("training_switch_fighter") and training_roster.size() > 1:
+		var index: int = training_roster.find(stats)
+		set_fighter(training_roster[(index + 1) % training_roster.size()])
 
 
 func _physics_process(delta: float) -> void:
 	_update_action(delta)
 
-	if is_knocked_out:
+	if is_knocked_out or status_effects.is_stunned():
 		if not is_on_floor():
 			velocity += get_gravity() * delta
-		velocity.x = 0.0
-		velocity.z = 0.0
+		# Slide to a stop (knockback still carries a little).
+		var still := Vector3(velocity.x, 0.0, velocity.z).move_toward(Vector3.ZERO, deceleration * delta)
+		velocity.x = still.x
+		velocity.z = still.z
 		move_and_slide()
 		return
 	if _action_drives_movement:
@@ -142,7 +177,7 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector3 = input_direction()
 
 	# Ease the horizontal velocity toward the target instead of snapping to it.
-	var speed: float = move_speed
+	var speed: float = move_speed * status_effects.speed_multiplier()
 	if combo.is_swinging():
 		speed *= attack_move_factor
 	if is_doing_action():
@@ -197,6 +232,11 @@ func is_busy() -> bool:
 	return is_doing_action() or combo.is_swinging()
 
 
+## False while knocked out or stunned.
+func can_act() -> bool:
+	return not is_knocked_out and not status_effects.is_stunned()
+
+
 func _update_action(delta: float) -> void:
 	if not is_doing_action():
 		return
@@ -212,7 +252,8 @@ func _update_action(delta: float) -> void:
 func receive_hit(hit: Hit) -> float:
 	if is_knocked_out:
 		return 0.0
-	var taken: float = health.take_damage(hit.damage)  # May knock out or revive (see _on_died).
+	var amount: float = hit.damage * damage_taken_multiplier()
+	var taken: float = health.take_damage(amount)  # May knock out or revive (see _on_died).
 	for effect: StatusEffect in hit.effects:
 		status_effects.apply(effect)
 	if not hit.is_damage_over_time:
@@ -228,8 +269,14 @@ func take_damage(amount: float) -> void:
 
 
 ## Called (through Hit.deliver) whenever one of our attacks deals damage.
-func on_hit_landed(damage_dealt: float) -> void:
+## Gives energy, and lets moves react (e.g. Titan's Awakening rock eruptions).
+func on_hit_landed(damage_dealt: float, target: Node = null, hit: Hit = null) -> void:
 	energy.add(damage_dealt * stats.energy_per_damage_dealt)
+	if hit == null or hit.is_secondary or hit.is_damage_over_time:
+		return
+	for move: Move in moves:
+		if move.has_method("on_owner_hit"):
+			move.on_owner_hit(target, hit)
 
 
 ## All outgoing damage is multiplied by this (passives such as Burning Spirit).
@@ -241,11 +288,30 @@ func damage_multiplier() -> float:
 	return multiplier
 
 
+## All incoming damage is multiplied by this (e.g. Titan's Awakening = 0.6).
+func damage_taken_multiplier() -> float:
+	var multiplier: float = 1.0
+	for move: Move in moves:
+		if move.has_method("damage_taken_multiplier"):
+			multiplier *= move.damage_taken_multiplier()
+	return multiplier
+
+
 func get_move(slot: Move.Slot) -> Move:
 	for move: Move in moves:
 		if move.slot == slot:
 			return move
 	return null
+
+
+## Horizontal speed in m/s (Bedrock checks whether you stand still).
+func horizontal_speed() -> float:
+	return Vector2(velocity.x, velocity.z).length()
+
+
+## Visual size of the model (Titan's Awakening grows it). 1 = normal for this fighter.
+func set_model_size(factor: float) -> void:
+	_model.scale = Vector3.ONE * stats.body_scale * factor
 
 
 func _on_died() -> void:

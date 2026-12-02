@@ -83,8 +83,9 @@ func _physics_process(delta: float) -> void:
 	_since_hit += delta
 	var to_home: Vector3 = _home - global_position
 	to_home.y = 0.0
-	if _since_hit > return_delay and to_home.length() > 0.05:
-		flat = to_home.normalized() * minf(return_speed, to_home.length() / delta)
+	if _since_hit > return_delay and to_home.length() > 0.05 and not status_effects.is_stunned():
+		var speed: float = return_speed * status_effects.speed_multiplier()  # Slowed dummies walk slower.
+		flat = to_home.normalized() * minf(speed, to_home.length() / delta)
 	velocity.x = flat.x
 	velocity.z = flat.z
 	move_and_slide()

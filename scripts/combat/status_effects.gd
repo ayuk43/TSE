@@ -34,6 +34,22 @@ func clear() -> void:
 	changed.emit()
 
 
+## Combined movement multiplier of all active effects (Slow, Stun...).
+func speed_multiplier() -> float:
+	var multiplier: float = 1.0
+	for effect: StatusEffect in _active.values():
+		multiplier *= effect.speed_factor()
+	return multiplier
+
+
+## True while any effect stops the target from acting (e.g. Stun).
+func is_stunned() -> bool:
+	for effect: StatusEffect in _active.values():
+		if effect.prevents_actions():
+			return true
+	return false
+
+
 ## e.g. "Burn x3" (several effects are joined with spaces).
 func label_text() -> String:
 	var parts: Array[String] = []

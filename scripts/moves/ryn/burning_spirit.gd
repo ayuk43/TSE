@@ -22,3 +22,8 @@ func damage_multiplier() -> float:
 
 func hud_status() -> String:
 	return "ACTIVE +%d%%" % roundi(damage_bonus * 100.0) if is_active() else "Below %d%% HP" % roundi(health_threshold * 100.0)
+
+
+## Shown on the HUD status line while it matters.
+func status_text() -> String:
+	return "%s: damage +%d%%" % [move_name, roundi(damage_bonus * 100.0)] if is_active() else ""
