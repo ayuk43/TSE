@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" path="res://scenes/fire_bolt.tscn" id="2_bolt"]
 [ext_resource type="Script" path="res://scripts/player_animator.gd" id="3_animator"]
 [ext_resource type="Script" path="res://scripts/character_look.gd" id="4_look"]
+[ext_resource type="Resource" path="res://data/fighters/ryn.tres" id="5_stats"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="6_health"]
+[ext_resource type="Script" path="res://scripts/combat/energy.gd" id="7_energy"]
+[ext_resource type="Script" path="res://scripts/combat/cooldowns.gd" id="8_cooldowns"]
+[ext_resource type="Script" path="res://scripts/combat/basic_combo.gd" id="9_combo"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 0.4
@@ -127,11 +132,24 @@ height = 0.24
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_script")
+stats = ExtResource("5_stats")
 projectile_scene = ExtResource("2_bolt")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)
 shape = SubResource("Shape_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6_health")
+
+[node name="Energy" type="Node" parent="."]
+script = ExtResource("7_energy")
+
+[node name="Cooldowns" type="Node" parent="."]
+script = ExtResource("8_cooldowns")
+
+[node name="BasicCombo" type="Node" parent="."]
+script = ExtResource("9_combo")
 
 [node name="Model" type="Node3D" parent="."]
 script = ExtResource("3_animator")

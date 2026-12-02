@@ -1,43 +1,81 @@
-extends StaticBody3D
-## A training dummy. Flashes red and wobbles when hit, falls over at 0 health,
-## then stands back up with full health after a short delay.
+extends CharacterBody3D
+## A training dummy. Flashes red and wobbles when hit, gets pushed by knockback,
+## falls over at 0 health, then stands back up with full health after a short
+## delay. A few seconds after being pushed it walks back to where it started.
 
-@export var max_health: float = 100.0
 @export var respawn_delay: float = 2.0
 @export var base_color: Color = Color(0.85, 0.7, 0.45)
 @export var hit_color: Color = Color(1.0, 0.15, 0.15)
-
-var health: float
+@export_group("Knockback")
+## How quickly a pushed dummy slides to a stop (m/s per second).
+@export var friction: float = 14.0
+## Seconds after the last hit before it walks home.
+@export var return_delay: float = 3.0
+@export var return_speed: float = 2.0  ## m/s
 
 var _material: StandardMaterial3D
 var _motion_tween: Tween
 var _is_down: bool = false
+var _home: Vector3
+var _since_hit: float = 0.0
 
+@onready var health: Health = $Health
 @onready var _model: Node3D = $Model
 @onready var _label: Label3D = $HealthLabel
 @onready var _collision: CollisionShape3D = $CollisionShape3D
 
 
 func _ready() -> void:
-	health = max_health
+	_home = global_position
 	# Each dummy gets its own material, so flashing one doesn't flash them all.
 	_material = StandardMaterial3D.new()
 	_material.albedo_color = base_color
 	for mesh: MeshInstance3D in [$Model/Body, $Model/Head]:
 		mesh.material_override = _material
+	health.changed.connect(_update_label)
 	_update_label()
 
 
-func take_damage(amount: float) -> void:
+## Called by attacks. Returns the damage actually taken.
+func receive_hit(hit: Hit) -> float:
 	if _is_down:
-		return
-	health = maxf(health - amount, 0.0)
-	_update_label()
+		return 0.0
+	var taken: float = health.take_damage(hit.damage)
+	var color: Color = DamageNumber.BIG_COLOR if hit.is_finisher else DamageNumber.NORMAL_COLOR
+	DamageNumber.spawn(self, global_position + Vector3.UP * 1.8, taken, color, hit.is_finisher)
+	velocity += hit.knockback
+	_since_hit = 0.0
 	_flash()
-	if health <= 0.0:
+	if health.is_dead:
 		_knock_down()
 	else:
 		_wobble()
+	return taken
+
+
+## Kept so older code and tests can still call take_damage(amount).
+func take_damage(amount: float) -> void:
+	receive_hit(Hit.new(amount))
+
+
+func _physics_process(delta: float) -> void:
+	if _is_down:
+		velocity = Vector3.ZERO  # Collision is off while lying down, so don't move (or fall).
+		return
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Slide to a stop after a push...
+	var flat := Vector3(velocity.x, 0.0, velocity.z).move_toward(Vector3.ZERO, friction * delta)
+	# ...and after a while, walk back home.
+	_since_hit += delta
+	var to_home: Vector3 = _home - global_position
+	to_home.y = 0.0
+	if _since_hit > return_delay and to_home.length() > 0.05:
+		flat = to_home.normalized() * minf(return_speed, to_home.length() / delta)
+	velocity.x = flat.x
+	velocity.z = flat.z
+	move_and_slide()
 
 
 func _flash() -> void:
@@ -68,8 +106,9 @@ func _knock_down() -> void:
 
 
 func _reset() -> void:
-	health = max_health
+	health.reset()
 	_is_down = false
+	_since_hit = return_delay  # Head home straight away.
 	_collision.set_deferred("disabled", false)
 	_update_label()
 
@@ -81,4 +120,6 @@ func _restart_motion_tween() -> void:
 
 
 func _update_label() -> void:
-	_label.text = "%d / %d" % [ceili(health), ceili(max_health)]
+	if _is_down:
+		return
+	_label.text = "%d / %d" % [ceili(health.current), ceili(health.max_health)]

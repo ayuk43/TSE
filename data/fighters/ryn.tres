@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Ryn Ashborne"
+title = "the Cinderblade"
+element = 2
+role = "Burst damage"
+max_health = 100.0
+move_speed = 6.5
+combo_damage = Array[float]([11.0, 11.0, 20.0])
+combo_knockback = Array[float]([0.8, 0.8, 3.0])
+combo_reach = 1.1
+combo_radius = 0.9
+energy_per_damage_dealt = 0.5
+energy_per_damage_taken = 0.25

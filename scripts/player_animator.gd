@@ -25,6 +25,11 @@ extends Node3D
 @export var landing_recover_time: float = 0.3  ## Seconds to stand back up.
 @export var air_blend_speed: float = 10.0  ## How quickly the air pose takes over.
 
+@export_group("Combo punches")
+@export var punch_reach: float = 1.5     ## Arm angle at full extension (1.57 = straight forward).
+@export var punch_twist: float = 0.4     ## Torso twist behind each punch (radians).
+@export var finisher_lean: float = 0.25  ## Extra forward lean on the third hit.
+
 # Thigh and shin pivots are both 0.42 m apart in player.tscn. Used to keep
 # the feet on the floor while crouching.
 const LEG_SEGMENT: float = 0.42
@@ -95,6 +100,7 @@ func _physics_process(delta: float) -> void:
 	var run: float = clampf(speed / _player.move_speed, 0.0, 1.0)
 	var pose: Pose = _ground_pose(speed, run, delta).mixed_with(_air_pose(velocity.y), _air_amount)
 	_apply(pose)
+	_apply_punch()
 
 
 func _update_landing(on_floor: bool, delta: float) -> void:
@@ -191,3 +197,32 @@ func _apply(p: Pose) -> void:
 	_shoulder_r.rotation.z = p.arm_out + c * 0.4
 	_elbow_l.rotation.x = p.elbow
 	_elbow_r.rotation.x = p.elbow
+
+
+## Combo punches, layered on top of the walk/run/air pose: hit 1 = right jab,
+## hit 2 = left jab, hit 3 = both arms with a forward lean. The arm snaps out by
+## the moment the hit lands, then eases back for the rest of the swing.
+func _apply_punch() -> void:
+	_torso.rotation.y = 0.0
+	var combo: BasicCombo = _player.combo
+	if not combo.is_swinging():
+		return
+	var land: float = combo.windup_time / combo.swing_length(combo.current_index)  # 0..1 point where it hits
+	var t: float = combo.swing_progress
+	var amount: float = smoothstep(0.0, land, t) if t < land else 1.0 - smoothstep(land, 1.0, t)
+
+	var right: bool = combo.current_index != 1
+	var left: bool = combo.current_index != 0
+	if right:
+		_shoulder_r.rotation.x = lerpf(_shoulder_r.rotation.x, punch_reach, amount)
+		_shoulder_r.rotation.z = lerpf(_shoulder_r.rotation.z, 0.0, amount)
+		_elbow_r.rotation.x = lerpf(_elbow_r.rotation.x, 0.1, amount)
+	if left:
+		_shoulder_l.rotation.x = lerpf(_shoulder_l.rotation.x, punch_reach, amount)
+		_shoulder_l.rotation.z = lerpf(_shoulder_l.rotation.z, 0.0, amount)
+		_elbow_l.rotation.x = lerpf(_elbow_l.rotation.x, 0.1, amount)
+	if right and left:
+		_torso.rotation.x -= finisher_lean * amount  # Lean into the finisher.
+	else:
+		# Twist the punching shoulder forward (+Y turns the right shoulder forward).
+		_torso.rotation.y = punch_twist * amount * (1.0 if right else -1.0)
