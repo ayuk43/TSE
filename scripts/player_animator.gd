@@ -101,6 +101,7 @@ func _physics_process(delta: float) -> void:
 	var pose: Pose = _ground_pose(speed, run, delta).mixed_with(_air_pose(velocity.y), _air_amount)
 	_apply(pose)
 	_apply_punch()
+	_apply_action()
 
 
 func _update_landing(on_floor: bool, delta: float) -> void:
@@ -226,3 +227,51 @@ func _apply_punch() -> void:
 	else:
 		# Twist the punching shoulder forward (+Y turns the right shoulder forward).
 		_torso.rotation.y = punch_twist * amount * (1.0 if right else -1.0)
+
+
+## Poses for moves started with Player.start_action(), layered on top of
+## everything else. `amount` rises and falls over the action so poses blend in
+## and out smoothly.
+func _apply_action() -> void:
+	var pose: StringName = _player.action_pose
+	if pose == &"":
+		return
+	var t: float = _player.action_progress
+	var amount: float = smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.75, 1.0, t))
+	match pose:
+		&"cast":  # Right arm thrust forward.
+			_reach_arm(_shoulder_r, _elbow_r, 1.5, 0.0, 0.05, amount)
+			_torso.rotation.y = 0.3 * amount
+		&"cleave":  # Both arms sweep across the body, right to left.
+			_reach_arm(_shoulder_r, _elbow_r, 1.3, 0.5, 0.2, amount)
+			_reach_arm(_shoulder_l, _elbow_l, 1.3, -0.5, 0.2, amount)
+			_torso.rotation.y = lerpf(0.9, -0.9, smoothstep(0.2, 0.6, t)) * amount
+		&"slam":  # Arms up, then driven down at the ground.
+			var arm_angle: float = lerpf(2.7, 0.7, smoothstep(0.3, 0.6, t))
+			_reach_arm(_shoulder_r, _elbow_r, arm_angle, 0.15, 0.2, amount)
+			_reach_arm(_shoulder_l, _elbow_l, arm_angle, -0.15, 0.2, amount)
+			_torso.rotation.x -= 0.35 * smoothstep(0.3, 0.6, t) * amount
+		&"guard":  # Arms spread wide.
+			_reach_arm(_shoulder_r, _elbow_r, 0.3, 1.4, 0.3, amount)
+			_reach_arm(_shoulder_l, _elbow_l, 0.3, -1.4, 0.3, amount)
+		&"dash":  # Low forward lean, arms swept back.
+			_torso.rotation.x -= 0.5 * amount
+			_reach_arm(_shoulder_r, _elbow_r, -0.8, 0.2, 0.3, amount)
+			_reach_arm(_shoulder_l, _elbow_l, -0.8, -0.2, 0.3, amount)
+		&"dive":  # Arms raised on the way up, knees tucked.
+			_reach_arm(_shoulder_r, _elbow_r, 2.8, 0.3, 0.1, amount)
+			_reach_arm(_shoulder_l, _elbow_l, 2.8, -0.3, 0.1, amount)
+			_hip_l.rotation.x = lerpf(_hip_l.rotation.x, 0.9, amount)
+			_hip_r.rotation.x = lerpf(_hip_r.rotation.x, 0.6, amount)
+			_knee_l.rotation.x = lerpf(_knee_l.rotation.x, -1.4, amount)
+			_knee_r.rotation.x = lerpf(_knee_r.rotation.x, -1.0, amount)
+			_ankle_l.rotation.x = -(_hip_l.rotation.x + _knee_l.rotation.x)
+			_ankle_r.rotation.x = -(_hip_r.rotation.x + _knee_r.rotation.x)
+
+
+## Blends one arm toward a target: forward swing, sideways raise, elbow bend.
+## `side`: positive raises the RIGHT arm outward, negative raises the LEFT arm outward.
+func _reach_arm(shoulder: Node3D, elbow: Node3D, forward: float, side: float, bend: float, amount: float) -> void:
+	shoulder.rotation.x = lerpf(shoulder.rotation.x, forward, amount)
+	shoulder.rotation.z = lerpf(shoulder.rotation.z, side, amount)
+	elbow.rotation.x = lerpf(elbow.rotation.x, bend, amount)

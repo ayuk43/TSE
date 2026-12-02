@@ -20,8 +20,10 @@ var _home: Vector3
 var _since_hit: float = 0.0
 
 @onready var health: Health = $Health
+@onready var status_effects: StatusEffects = $StatusEffects
 @onready var _model: Node3D = $Model
 @onready var _label: Label3D = $HealthLabel
+@onready var _status_label: Label3D = $StatusLabel
 @onready var _collision: CollisionShape3D = $CollisionShape3D
 
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in [$Model/Body, $Model/Head]:
 		mesh.material_override = _material
 	health.changed.connect(_update_label)
+	status_effects.changed.connect(_update_status_label)
 	_update_label()
 
 
@@ -41,14 +44,20 @@ func receive_hit(hit: Hit) -> float:
 	if _is_down:
 		return 0.0
 	var taken: float = health.take_damage(hit.damage)
-	var color: Color = DamageNumber.BIG_COLOR if hit.is_finisher else DamageNumber.NORMAL_COLOR
-	DamageNumber.spawn(self, global_position + Vector3.UP * 1.8, taken, color, hit.is_finisher)
-	velocity += hit.knockback
-	_since_hit = 0.0
-	_flash()
+	for effect: StatusEffect in hit.effects:
+		status_effects.apply(effect)
+	if hit.is_damage_over_time:
+		# Burn ticks etc.: small orange number, no flinch or push.
+		DamageNumber.spawn(self, global_position + Vector3.UP * 1.4, taken, DamageNumber.DOT_COLOR)
+	else:
+		var color: Color = DamageNumber.BIG_COLOR if hit.is_finisher else DamageNumber.NORMAL_COLOR
+		DamageNumber.spawn(self, global_position + Vector3.UP * 1.8, taken, color, hit.is_finisher)
+		velocity += hit.knockback
+		_since_hit = 0.0
+		_flash()
 	if health.is_dead:
 		_knock_down()
-	else:
+	elif not hit.is_damage_over_time:
 		_wobble()
 	return taken
 
@@ -60,7 +69,10 @@ func take_damage(amount: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _is_down:
-		velocity = Vector3.ZERO  # Collision is off while lying down, so don't move (or fall).
+		# Collision is off while lying down. Settle onto the floor if we were
+		# launched, without falling through it.
+		velocity = Vector3.ZERO
+		global_position.y = maxf(global_position.y - 6.0 * delta, _home.y)
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -92,6 +104,7 @@ func _wobble() -> void:
 
 func _knock_down() -> void:
 	_is_down = true
+	status_effects.clear()
 	_label.text = "Defeated!"
 	# Let shots pass through while lying down. "Deferred" waits until the
 	# physics step is finished, because changing collision mid-hit is an error.
@@ -123,3 +136,7 @@ func _update_label() -> void:
 	if _is_down:
 		return
 	_label.text = "%d / %d" % [ceili(health.current), ceili(health.max_health)]
+
+
+func _update_status_label() -> void:
+	_status_label.text = status_effects.label_text()

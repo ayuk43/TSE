@@ -6,6 +6,7 @@ extends Label3D
 const NORMAL_COLOR := Color(1.0, 0.96, 0.85)
 const BIG_COLOR := Color(1.0, 0.62, 0.15)
 const PLAYER_HURT_COLOR := Color(1.0, 0.3, 0.3)
+const DOT_COLOR := Color(1.0, 0.55, 0.2)  ## Burn ticks and other damage over time.
 
 
 static func spawn(near: Node, world_position: Vector3, amount: float, color: Color = NORMAL_COLOR, big: bool = false) -> void:
@@ -16,7 +17,7 @@ static func spawn(near: Node, world_position: Vector3, amount: float, color: Col
 	number.modulate = color
 	number.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	number.no_depth_test = true   # Always visible, even behind the target.
-	number.font_size = 96 if big else 64
+	number.font_size = 96 if big else (64 if color != DOT_COLOR else 44)
 	number.outline_size = 14
 	number.outline_modulate = Color(0.1, 0.05, 0.02)
 	near.get_tree().current_scene.add_child(number)

@@ -4,9 +4,11 @@ extends RefCounted
 ## to Hit.deliver(); the target decides what it does with it (receive_hit).
 
 var damage: float = 0.0
-var attacker: Node3D = null       ## Who dealt it. null = no one (tests, the environment).
-var knockback: Vector3 = Vector3.ZERO  ## Velocity pushed onto the target (m/s).
-var is_finisher: bool = false     ## A big hit, e.g. the third combo hit (shown larger).
+var attacker: Node3D = null       ## Who dealt it. null = no one (tests, training key).
+var knockback: Vector3 = Vector3.ZERO  ## Velocity pushed onto the target (m/s). Positive y launches.
+var is_finisher: bool = false     ## A big hit (shown with a larger number).
+var is_damage_over_time: bool = false  ## A Burn tick etc. (no flinch or push).
+var effects: Array[StatusEffect] = []  ## Status effects to apply (a fresh one per target).
 
 
 func _init(p_damage: float = 0.0, p_attacker: Node3D = null, p_knockback: Vector3 = Vector3.ZERO) -> void:

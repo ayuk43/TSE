@@ -37,6 +37,12 @@ func reset() -> void:
 	changed.emit()
 
 
+## Brings a dead (or living) target back to `amount` health, e.g. a revive.
+func revive_to(amount: float) -> void:
+	current = clampf(amount, 1.0, max_health)
+	changed.emit()
+
+
 ## Changes the maximum and refills to it (used when a fighter's stats load).
 func set_max(value: float) -> void:
 	max_health = value

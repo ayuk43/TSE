@@ -21,6 +21,15 @@ func is_full() -> bool:
 	return current >= max_energy
 
 
+## Spends `amount` if there is enough. Returns true if it was spent.
+func spend(amount: float) -> bool:
+	if current < amount:
+		return false
+	current -= amount
+	changed.emit()
+	return true
+
+
 ## Empties the meter if it is full. Returns true if it was spent.
 func spend_all() -> bool:
 	if not is_full():
