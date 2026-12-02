@@ -26,6 +26,14 @@ signal fighter_changed
 ## Movement speed during combo swings, as a fraction of move_speed.
 @export var attack_move_factor: float = 0.35
 
+@export_group("Block (Ctrl)")
+## Damage taken while blocking, as a fraction (0.3 = takes 70% less).
+@export var block_damage_factor: float = 0.3
+## Knockback taken while blocking, as a fraction.
+@export var block_knockback_factor: float = 0.3
+## Movement speed while blocking, as a fraction of move_speed.
+@export var block_move_factor: float = 0.4
+
 @export_group("Camera")
 @export var mouse_sensitivity: float = 0.003
 @export var min_pitch_degrees: float = -70.0
@@ -41,6 +49,8 @@ signal fighter_changed
 
 var moves: Array[Move] = []
 var is_knocked_out: bool = false
+## True while Ctrl is held (and the fighter is free to block). The animator reads it.
+var is_blocking: bool = false
 ## The current action's pose name and 0..1 progress. The animator reads these.
 var action_pose: StringName = &""
 var action_progress: float = 0.0
@@ -154,6 +164,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_action(delta)
+	# You can block whenever you're not in the middle of a move.
+	is_blocking = Input.is_action_pressed("block") and can_act() and not is_busy()
 
 	if is_knocked_out or status_effects.is_stunned():
 		if not is_on_floor():
@@ -182,6 +194,8 @@ func _physics_process(delta: float) -> void:
 		speed *= attack_move_factor
 	if is_doing_action():
 		speed *= _action_move_factor
+	if is_blocking:
+		speed *= block_move_factor
 	var target_velocity: Vector3 = direction * speed
 	var rate: float
 	if not is_on_floor():
@@ -257,7 +271,7 @@ func receive_hit(hit: Hit) -> float:
 	for effect: StatusEffect in hit.effects:
 		status_effects.apply(effect)
 	if not hit.is_damage_over_time:
-		velocity += hit.knockback
+		velocity += hit.knockback * (block_knockback_factor if is_blocking else 1.0)
 	energy.add(taken * stats.energy_per_damage_taken)
 	DamageNumber.spawn(self, global_position + Vector3.UP * 1.6, taken, DamageNumber.PLAYER_HURT_COLOR, hit.is_finisher)
 	return taken
@@ -288,9 +302,9 @@ func damage_multiplier() -> float:
 	return multiplier
 
 
-## All incoming damage is multiplied by this (e.g. Titan's Awakening = 0.6).
+## All incoming damage is multiplied by this (blocking, Titan's Awakening...).
 func damage_taken_multiplier() -> float:
-	var multiplier: float = 1.0
+	var multiplier: float = block_damage_factor if is_blocking else 1.0
 	for move: Move in moves:
 		if move.has_method("damage_taken_multiplier"):
 			multiplier *= move.damage_taken_multiplier()

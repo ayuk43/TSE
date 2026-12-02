@@ -102,6 +102,7 @@ func _physics_process(delta: float) -> void:
 	_apply(pose)
 	_apply_punch()
 	_apply_action()
+	_apply_block(delta)
 
 
 func _update_landing(on_floor: bool, delta: float) -> void:
@@ -267,6 +268,19 @@ func _apply_action() -> void:
 			_knee_r.rotation.x = lerpf(_knee_r.rotation.x, -1.0, amount)
 			_ankle_l.rotation.x = -(_hip_l.rotation.x + _knee_l.rotation.x)
 			_ankle_r.rotation.x = -(_hip_r.rotation.x + _knee_r.rotation.x)
+
+
+var _block_amount: float = 0.0
+
+
+## Ctrl block: forearms raised and crossed in front of the chest.
+func _apply_block(delta: float) -> void:
+	_block_amount = move_toward(_block_amount, 1.0 if _player.is_blocking else 0.0, delta * 10.0)
+	if _block_amount <= 0.0:
+		return
+	_reach_arm(_shoulder_r, _elbow_r, 1.2, -0.35, 1.7, _block_amount)
+	_reach_arm(_shoulder_l, _elbow_l, 1.2, 0.35, 1.7, _block_amount)
+	_torso.rotation.x -= 0.12 * _block_amount
 
 
 ## Blends one arm toward a target: forward swing, sideways raise, elbow bend.

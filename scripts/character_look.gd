@@ -1,6 +1,7 @@
 class_name CharacterLook
 extends Node
-## Colours the fighter's outfit by element. Select Player/Model/Look and pick an
+## Colours the fighter's outfit by element (Earth brown, Water blue,
+## Fire red-orange, Air white). Select Player/Model/Look and pick an
 ## Element in the Inspector; the shirt and shorts take that element's colours
 ## when the game runs. (In the editor the model shows the default Fire colours.)
 ## Skin, hair and shoe colours can be set separately.
@@ -8,14 +9,14 @@ extends Node
 ## When the game starts, this fighter gets its own copy of each outfit
 ## material, so recolouring one fighter never changes another.
 
-enum Element { EARTH, WATER, FIRE, WIND }
+enum Element { EARTH, WATER, FIRE, AIR }
 
 ## Shirt colour and shorts colour for each element.
 const ELEMENT_COLORS: Dictionary = {
 	Element.EARTH: [Color(0.58, 0.42, 0.24), Color(0.3, 0.22, 0.14)],
 	Element.WATER: [Color(0.16, 0.45, 0.78), Color(0.1, 0.18, 0.36)],
 	Element.FIRE: [Color(0.8, 0.2, 0.13), Color(0.32, 0.1, 0.08)],
-	Element.WIND: [Color(0.5, 0.8, 0.66), Color(0.16, 0.36, 0.32)],
+	Element.AIR: [Color(0.93, 0.93, 0.95), Color(0.55, 0.58, 0.64)],
 }
 
 @export var element: Element = Element.FIRE:

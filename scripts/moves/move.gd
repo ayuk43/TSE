@@ -44,6 +44,7 @@ func can_use() -> bool:
 	return fighter.cooldowns.is_ready(slot_id()) \
 		and fighter.energy.current >= energy_cost \
 		and not fighter.is_busy() \
+		and not fighter.is_blocking \
 		and fighter.can_act()
 
 

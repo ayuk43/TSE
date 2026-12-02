@@ -19,7 +19,7 @@ func setup(owner_fighter: Player) -> void:
 ## The combo can be clicked again mid-swing (that queues the next hit), so it
 ## only checks for *other* actions, not for its own swing.
 func can_use() -> bool:
-	return not fighter.is_doing_action() and fighter.can_act()
+	return not fighter.is_doing_action() and not fighter.is_blocking and fighter.can_act()
 
 
 func use() -> bool:

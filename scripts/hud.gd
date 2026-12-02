@@ -100,6 +100,8 @@ func _status_text() -> String:
 	if _player.is_knocked_out:
 		return "Knocked out - getting back up..."
 	var parts: Array[String] = []
+	if _player.is_blocking:
+		parts.append("Blocking (70% less damage)")
 	var own_effects: String = _player.status_effects.label_text()
 	if own_effects != "":
 		parts.append(own_effects)
