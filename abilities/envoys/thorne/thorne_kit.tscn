@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/thorne/thorne_moves.gd" id="2_moves"]
+
+[node name="ThorneKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Vine Whip"
+description = "Long-reach vine lashes; the last wraps the enemy and pulls them closer."
+icon = &"fist"
+style = &"vine"
+combo_damage = Array[float]([10.0, 10.0, 16.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 2.4
+
+[node name="ThornVolley" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Thorn Volley"
+description = "Three thorns; each hit poisons (2 damage a second for 2 s)."
+icon = &"spike"
+technique = &"thorn_volley"
+damage = 6.0
+cooldown_time = 3.0
+reach = 16.0
+duration = 2.0
+amount = 2.0
+
+[node name="RootCrush" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Root Crush"
+description = "Thick roots burst from the floor under the enemy."
+icon = &"spike"
+technique = &"root_crush"
+damage = 28.0
+cooldown_time = 3.0
+reach = 10.0
+duration = 0.0
+amount = 0.0
+
+[node name="StranglingRoots" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Strangling Roots"
+description = "Roots grab the enemy's legs for 1.2 s."
+icon = &"whip"
+technique = &"strangling_roots"
+damage = 14.0
+cooldown_time = 5.0
+reach = 10.0
+duration = 1.2
+amount = 0.0
+
+[node name="BarkArmor" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Bark Armor"
+description = "Bark grows over you: 25% less damage for 4 s."
+icon = &"shield"
+technique = &"bark_armor"
+damage = 0.0
+cooldown_time = 7.0
+reach = 0.0
+duration = 4.0
+amount = 0.25
+
+[node name="RootTunnel" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Root Tunnel"
+description = "Sink into the vines and come out up to 6 m away."
+icon = &"slide"
+technique = &"root_tunnel"
+damage = 0.0
+cooldown_time = 2.0
+reach = 6.0
+duration = 0.0
+amount = 0.0
+
+[node name="SwampColossus" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Swamp Colossus"
+description = "Become a giant vine creature for 6 s: longer reach and heavier hits."
+icon = &"column"
+technique = &"swamp_colossus"
+damage = 50.0
+cooldown_time = 0.0
+reach = 4.0
+duration = 6.0
+amount = 1.5
+
+[node name="Overgrowth" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Overgrowth"
+description = "Your skills leave vine patches; standing on them heals 2% a second."
+icon = &"spike"
+technique = &"overgrowth"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 6.0
+amount = 0.02

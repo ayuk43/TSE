@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/kova/kova_moves.gd" id="2_moves"]
+
+[node name="KovaKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Iron Knuckles"
+description = "Metal-plated punches; the last stuns for 0.3 s."
+icon = &"fist"
+style = &"iron"
+combo_damage = Array[float]([10.0, 10.0, 17.0])
+combo_push = Array[float]([1.0, 1.0, 5.0])
+combo_reach = 1.3
+
+[node name="ShrapnelBurst" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Shrapnel Burst"
+description = "A cone of five metal shards; more of them hit up close."
+icon = &"spike"
+technique = &"shrapnel_burst"
+damage = 5.0
+cooldown_time = 3.0
+reach = 10.0
+duration = 0.0
+amount = 5.0
+
+[node name="CableSlam" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Cable Slam"
+description = "Two metal cables whip down in front of you."
+icon = &"whip"
+technique = &"cable_slam"
+damage = 28.0
+cooldown_time = 3.0
+reach = 3.0
+duration = 0.0
+amount = 0.0
+
+[node name="GrappleLine" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Grapple Line"
+description = "Fire a cable: an enemy is pulled in; a wall pulls you to it."
+icon = &"whip"
+technique = &"grapple_line"
+damage = 12.0
+cooldown_time = 4.0
+reach = 16.0
+duration = 0.0
+amount = 0.0
+
+[node name="IronShell" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Iron Shell"
+description = "Metal plates cover you and block the next 2 hits completely."
+icon = &"shield"
+technique = &"iron_shell"
+damage = 0.0
+cooldown_time = 7.0
+reach = 0.0
+duration = 6.0
+amount = 2.0
+
+[node name="CableSwing" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Cable Swing"
+description = "Swing on a cable up to 9 m."
+icon = &"glide"
+technique = &"cable_swing"
+damage = 0.0
+cooldown_time = 2.0
+reach = 9.0
+duration = 0.0
+amount = 0.0
+
+[node name="IronCage" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Iron Cage"
+description = "A metal cage closes around the enemy for 3 s while spikes strike from the bars."
+icon = &"wall"
+technique = &"iron_cage"
+damage = 55.0
+cooldown_time = 0.0
+reach = 14.0
+duration = 3.0
+amount = 0.0
+
+[node name="MagneticField" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Magnetic Field"
+description = "Every 8 s a metal scrap orbits you; your next hit flings it at the enemy."
+icon = &"fist"
+technique = &"magnetic_field"
+damage = 10.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 8.0
+amount = 0.0

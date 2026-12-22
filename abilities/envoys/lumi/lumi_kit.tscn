@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/lumi/lumi_moves.gd" id="2_moves"]
+
+[node name="LumiKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Spirit Palm"
+description = "Glowing palm strikes; the last marks the enemy for 3 s."
+icon = &"fist"
+style = &"spirit"
+combo_damage = Array[float]([8.0, 8.0, 14.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 1.4
+
+[node name="SpiritWisp" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Spirit Wisp"
+description = "A homing orb of light; it seeks a marked enemy."
+icon = &"orb"
+technique = &"spirit_wisp"
+damage = 16.0
+cooldown_time = 2.5
+reach = 18.0
+duration = 0.0
+amount = 0.0
+
+[node name="SoulPush" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Soul Push"
+description = "A wave of spirit energy that knocks the enemy back and cancels their attack."
+icon = &"wave"
+technique = &"soul_push"
+damage = 24.0
+cooldown_time = 3.0
+reach = 4.0
+duration = 0.0
+amount = 0.0
+
+[node name="Projection" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Projection"
+description = "A spirit copy fights on its own for 4 s; your real body takes double damage meanwhile."
+icon = &"sphere"
+technique = &"projection"
+damage = 8.0
+cooldown_time = 6.0
+reach = 0.0
+duration = 4.0
+amount = 2.0
+
+[node name="AstralSwap" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Astral Swap"
+description = "Swap places with your spirit copy instantly (needs a copy out)."
+icon = &"vortex"
+technique = &"astral_swap"
+damage = 0.0
+cooldown_time = 5.0
+reach = 0.0
+duration = 0.0
+amount = 0.0
+
+[node name="PhaseStep" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Phase Step"
+description = "A dash that passes through enemies."
+icon = &"dash"
+technique = &"phase_step"
+damage = 0.0
+cooldown_time = 2.0
+reach = 6.0
+duration = 0.0
+amount = 0.0
+
+[node name="SpiritRealmRift" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Spirit Realm Rift"
+description = "Traps the enemy in a spirit bubble for 5 s: no skills, and you deal 30% more damage to them."
+icon = &"sphere"
+technique = &"spirit_realm_rift"
+damage = 50.0
+cooldown_time = 0.0
+reach = 14.0
+duration = 5.0
+amount = 0.3
+
+[node name="SpiritSight" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Spirit Sight"
+description = "Marked enemies glow with a marker you can see through walls."
+icon = &"sphere"
+technique = &"spirit_sight"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 0.0
+amount = 0.0

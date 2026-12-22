@@ -22,6 +22,20 @@ func _init(p_source: Node3D = null, p_damage_per_second: float = 2.0, p_duration
 	time_left = duration
 
 
+var _flames: Node3D = null
+
+
+## Real flames on whoever is burning, for as long as the burn lasts.
+func on_added(target: Node) -> void:
+	if target is Node3D:
+		_flames = Vfx.flames_on(target as Node3D, Vector3.UP * 0.6, Vector3(0.7, 1.2, 0.7))
+
+
+func on_removed(_target: Node) -> void:
+	Vfx.put_out(_flames)
+	_flames = null
+
+
 func merge(incoming: StatusEffect) -> void:
 	var other := incoming as Burn
 	stacks = mini(stacks + other.stacks, max_stacks)

@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/dax/dax_moves.gd" id="2_moves"]
+
+[node name="DaxKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Blast Knuckles"
+description = "Punches with tiny explosions; the last blows you both apart."
+icon = &"fist"
+style = &"blast"
+combo_damage = Array[float]([8.0, 8.0, 16.0])
+combo_push = Array[float]([1.0, 1.0, 6.0])
+combo_reach = 1.3
+
+[node name="FocusShot" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Focus Shot"
+description = "Charge 0.8 s without moving, then a long-range explosive beam."
+icon = &"orb"
+technique = &"focus_shot"
+damage = 36.0
+cooldown_time = 4.0
+reach = 30.0
+duration = 0.8
+amount = 0.0
+
+[node name="ShockwaveKick" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Shockwave Kick"
+description = "A kick that sends a short shockwave along the floor."
+icon = &"wave"
+technique = &"shockwave_kick"
+damage = 26.0
+cooldown_time = 3.0
+reach = 9.0
+duration = 0.0
+amount = 0.0
+
+[node name="BlastSigil" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Blast Sigil"
+description = "A glowing mark on the floor that explodes when an enemy steps on it (2 at a time)."
+icon = &"burst"
+technique = &"blast_sigil"
+damage = 24.0
+cooldown_time = 5.0
+reach = 10.0
+duration = 15.0
+amount = 2.0
+
+[node name="BlastJump" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Blast Jump"
+description = "An explosion under your feet launches you high into the air."
+icon = &"glide"
+technique = &"blast_jump"
+damage = 10.0
+cooldown_time = 5.0
+reach = 13.0
+duration = 0.0
+amount = 0.0
+
+[node name="RecoilDash" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Recoil Dash"
+description = "A small blast behind you pushes you 6 m forward."
+icon = &"dash"
+technique = &"recoil_dash"
+damage = 0.0
+cooldown_time = 2.0
+reach = 6.0
+duration = 0.0
+amount = 0.0
+
+[node name="Cataclysm" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Cataclysm"
+description = "Marks a large zone; after 1 s it explodes for huge damage."
+icon = &"quake"
+technique = &"cataclysm"
+damage = 75.0
+cooldown_time = 0.0
+reach = 5.0
+duration = 1.0
+amount = 0.0
+
+[node name="Demolition" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Demolition"
+description = "Double damage to walls, ice and other created objects."
+icon = &"burst"
+technique = &"demolition"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 0.0
+amount = 0.0

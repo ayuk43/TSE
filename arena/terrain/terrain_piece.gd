@@ -36,25 +36,46 @@ static func create_box(near: Node, base: Vector3, facing: Vector3, size: Vector3
 	collision.shape = shape
 	collision.position = Vector3.UP * size.y * 0.5
 	piece.add_child(collision)
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var visual := MeshInstance3D.new()
-	visual.mesh = mesh
+	var visual := Node3D.new()  # Everything you see; grows out of the floor.
 	visual.position = Vector3.UP * size.y * 0.5
-	if p_substance == Substance.ICE:
-		visual.material_override = Vfx.glow_material(Vfx.ICE, 0.7)
-	else:
-		var stone := StandardMaterial3D.new()
-		stone.albedo_color = Vfx.EARTH_LIGHT
-		visual.material_override = stone
 	piece.add_child(visual)
+	if p_substance == Substance.ICE:
+		var mesh := BoxMesh.new()
+		mesh.size = size
+		var block := MeshInstance3D.new()
+		block.mesh = mesh
+		block.material_override = Vfx.glow_material(Vfx.ICE, 0.7)
+		visual.add_child(block)
+	else:
+		_rough_stone(visual, size)
 	near.get_tree().current_scene.add_child(piece)
 	piece.global_position = base
 	piece.rotation.y = atan2(facing.x, facing.z)
 	# Grow out of the floor (the collision is solid straight away).
 	visual.scale = Vector3(1.0, 0.05, 1.0)
-	piece.create_tween().tween_property(visual, "scale", Vector3.ONE, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	visual.position.y = 0.0
+	var grow := piece.create_tween().set_parallel(true)
+	grow.tween_property(visual, "scale", Vector3.ONE, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	grow.tween_property(visual, "position:y", size.y * 0.5, 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	return piece
+
+
+## Broken, uneven stone instead of a neat box: a few rough rocks jammed
+## together, filling about `size` (centred on `holder`).
+static func _rough_stone(holder: Node3D, size: Vector3) -> void:
+	var count: int = clampi(roundi(size.x / 1.3), 1, 5)  # Wide walls = several big rocks side by side.
+	var step: float = size.x / count
+	for i in count:
+		var rock := RockShapes.rock(Vector3(step * randf_range(1.45, 1.7), size.y * randf_range(1.0, 1.15), size.z * randf_range(1.3, 1.6)))
+		rock.rotation.y = randf_range(-0.15, 0.15)  # Stay roughly in line.
+		rock.position = Vector3(-size.x * 0.5 + step * (i + 0.5), randf_range(-0.1, 0.08) * size.y, randf_range(-0.08, 0.08))
+		holder.add_child(rock)
+	# Loose rocks wedged along the top for a jagged edge.
+	for i in count + 1:
+		var s: float = randf_range(0.35, 0.6)
+		var cap := RockShapes.rock(Vector3(s * 1.3, s, s * 1.1))
+		cap.position = Vector3(randf_range(-0.5, 0.5) * size.x, size.y * 0.45, randf_range(-0.15, 0.15))
+		holder.add_child(cap)
 
 
 ## Attacks damage it. Returns 0 so hitting terrain never gives ultimate energy.

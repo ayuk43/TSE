@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/vesper/vesper_moves.gd" id="2_moves"]
+
+[node name="VesperKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Vein Strike"
+description = "Each hit adds a Grip stack (up to 3)."
+icon = &"fist"
+style = &"vein"
+combo_damage = Array[float]([9.0, 9.0, 15.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 1.4
+
+[node name="PressurePulse" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Pressure Pulse"
+description = "A short-range pulse that slows the enemy 25% for 2 s."
+icon = &"burst"
+technique = &"pressure_pulse"
+damage = 18.0
+cooldown_time = 3.0
+reach = 4.0
+duration = 2.0
+amount = 0.75
+
+[node name="MarionetteYank" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Marionette Yank"
+description = "Jerks the enemy toward you and flips them onto their back."
+icon = &"whip"
+technique = &"marionette_yank"
+damage = 26.0
+cooldown_time = 3.0
+reach = 9.0
+duration = 0.0
+amount = 0.0
+
+[node name="PuppetHold" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Puppet Hold"
+description = "Freezes the enemy in place for 1 s (1.5 s at 3 Grip stacks)."
+icon = &"tentacle"
+technique = &"puppet_hold"
+damage = 10.0
+cooldown_time = 6.0
+reach = 10.0
+duration = 1.0
+amount = 1.5
+
+[node name="PainMirror" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Pain Mirror"
+description = "For 2 s, 30% of the damage you take is sent back to the attacker."
+icon = &"shield"
+technique = &"pain_mirror"
+damage = 0.0
+cooldown_time = 7.0
+reach = 0.0
+duration = 2.0
+amount = 0.3
+
+[node name="ShadowDrift" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Shadow Drift"
+description = "A low, gliding dash that leaves a red mist."
+icon = &"dash"
+technique = &"shadow_drift"
+damage = 0.0
+cooldown_time = 2.0
+reach = 6.0
+duration = 0.0
+amount = 0.0
+
+[node name="PuppetMaster" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Puppet Master"
+description = "Control the enemy's body for 2.5 s with your movement keys; they can't attack. Mashing breaks free sooner."
+icon = &"tentacle"
+technique = &"puppet_master"
+damage = 40.0
+cooldown_time = 0.0
+reach = 14.0
+duration = 2.5
+amount = 0.0
+
+[node name="IronGrip" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Iron Grip"
+description = "Your control effects last 25% longer on enemies below half health."
+icon = &"tentacle"
+technique = &"iron_grip"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 0.0
+amount = 0.25

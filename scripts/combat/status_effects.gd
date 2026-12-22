@@ -68,6 +68,14 @@ func is_stunned() -> bool:
 	return false
 
 
+## True while any effect stops the target from using skills (e.g. Silence).
+func is_silenced() -> bool:
+	for effect: StatusEffect in _active.values():
+		if effect.prevents_skills():
+			return true
+	return false
+
+
 ## e.g. "Burn x3" (several effects are joined with spaces).
 func label_text() -> String:
 	var parts: Array[String] = []

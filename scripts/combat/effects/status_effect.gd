@@ -45,6 +45,12 @@ func prevents_actions() -> bool:
 	return false
 
 
+## True if the target can't use skills while this is active (e.g. Silence).
+## Combos still work.
+func prevents_skills() -> bool:
+	return false
+
+
 ## Stack count (effects without stacks count as 1).
 func stack_count() -> int:
 	return 1

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/combo_attack.gd" id="1_basic"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/mountain_breaker.gd" id="2_heavy"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/boulder_hurl.gd" id="3_skill1"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/fault_line.gd" id="4_skill2"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/bastion_wall.gd" id="5_skill3"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/tremor_step.gd" id="6_movement"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/titans_awakening.gd" id="7_ultimate"]
+[ext_resource type="Script" path="res://scripts/moves/daichi/bedrock.gd" id="8_passive"]
+[ext_resource type="PackedScene" path="res://scenes/boulder.tscn" id="9_boulder"]
+
+[node name="DaichiMoves" type="Node"]
+
+[node name="GraniteFist" type="Node" parent="."]
+script = ExtResource("1_basic")
+slot = 0
+move_name = "Granite Fist"
+description = "Three heavy punches (10 / 10 / 18). The third knocks the target back."
+damage = Array[float]([10.0, 10.0, 18.0])
+knockback = Array[float]([1.0, 1.0, 8.0])
+
+[node name="MountainBreaker" type="Node" parent="."]
+script = ExtResource("2_heavy")
+slot = 1
+move_name = "Mountain Breaker"
+description = "Overhead smash, 30 damage. The ground shock breaks low clay blocks (they rebuild after 10 s)."
+damage = 30.0
+
+[node name="BoulderHurl" type="Node" parent="."]
+script = ExtResource("3_skill1")
+slot = 2
+move_name = "Boulder Hurl"
+description = "Rolls a boulder along the ground: 22 damage and a push. Walls and blocks stop it."
+projectile_scene = ExtResource("9_boulder")
+damage = 22.0
+
+[node name="FaultLine" type="Node" parent="."]
+script = ExtResource("4_skill2")
+slot = 3
+move_name = "Fault Line"
+description = "A crack races forward: 15 damage and a 1 s stun to each target it reaches."
+damage = 15.0
+
+[node name="BastionWall" type="Node" parent="."]
+script = ExtResource("5_skill3")
+slot = 4
+move_name = "Bastion Wall"
+description = "Raises a stone wall for 4 s that blocks attacks and movement."
+
+[node name="TremorStep" type="Node" parent="."]
+script = ExtResource("6_movement")
+slot = 5
+move_name = "Tremor Step"
+description = "Short heavy leap. Landing deals 5 and slows nearby enemies for 1.5 s."
+damage = 5.0
+
+[node name="TitansAwakening" type="Node" parent="."]
+script = ExtResource("7_ultimate")
+slot = 6
+move_name = "Titan's Awakening"
+description = "Slam for 60 and grow for 6 s: 40% less damage taken, and hits make rock erupt."
+energy_cost = 100.0
+damage = 60.0
+
+[node name="Bedrock" type="Node" parent="."]
+script = ExtResource("8_passive")
+slot = 7
+move_name = "Bedrock"
+description = "Standing still for 1 s grants a shield worth 10% of max health."

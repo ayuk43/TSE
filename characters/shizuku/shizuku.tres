@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://abilities/envoys/shizuku/shizuku_kit.tscn" id="2_moves"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Shizuku Iyashi"
+title = "the Moonlit Healer"
+element = 1
+role = "Support"
+sub_element = "Healing"
+outfit_colors = Array[Color]([Color(0.62, 0.78, 0.98, 1), Color(0.86, 0.88, 0.96, 1)])
+tuning_id = &"shizuku"
+ai_style = 2
+own_body_numbers = true
+max_health = 130.0
+move_speed = 6.0
+moves_scene = ExtResource("2_moves")
+energy_per_damage_dealt = 0.5
+energy_per_damage_taken = 0.25

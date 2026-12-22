@@ -2,7 +2,7 @@ class_name TemporaryWall
 extends StaticBody3D
 ## A solid wall that rises from the floor, blocks movement, attacks and
 ## projectiles like any wall, then crumbles after `lifetime` seconds.
-## Used by Gorran's Bastion Wall.
+## Used by Daichi's Bastion Wall.
 
 var lifetime: float = 4.0
 var color: Color = Color(0.5, 0.36, 0.22)

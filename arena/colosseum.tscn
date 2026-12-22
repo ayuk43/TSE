@@ -1,0 +1,3279 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/target_dummy.tscn" id="2_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/breakable_block.gd" id="4_breakable"]
+[ext_resource type="Script" path="res://arena/match_manager.gd" id="5_match"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/concrete_albedo.jpg" id="10_conc"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete/concrete_normal.png" id="11_conc_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/sandstone/sandstone_albedo.jpg" id="12_sst"]
+[ext_resource type="Texture2D" path="res://assets/textures/sandstone/sandstone_normal.png" id="13_sst_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/pebble_ground/Ground_B.png" id="14_grd"]
+[ext_resource type="Texture2D" path="res://assets/textures/pebble_ground/Ground_N.png" id="15_grd_n"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.36, 0.52, 0.74, 1)
+sky_horizon_color = Color(0.86, 0.74, 0.6, 1)
+ground_horizon_color = Color(0.7, 0.58, 0.45, 1)
+ground_bottom_color = Color(0.35, 0.27, 0.2, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.2
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.85, 0.74, 0.6, 1)
+fog_density = 0.002
+fog_sky_affect = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_sand"]
+albedo_color = Color(1.0, 0.88, 0.72, 1)
+albedo_texture = ExtResource("14_grd")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("15_grd_n")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(1.0, 0.9, 0.78, 1)
+albedo_texture = ExtResource("10_conc")
+roughness = 1.0
+normal_enabled = true
+normal_texture = ExtResource("11_conc_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone_dark"]
+albedo_color = Color(0.6, 0.54, 0.48, 1)
+albedo_texture = ExtResource("10_conc")
+roughness = 1.0
+normal_enabled = true
+normal_texture = ExtResource("11_conc_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_earth"]
+albedo_color = Color(0.62, 0.5, 0.4, 1)
+albedo_texture = ExtResource("12_sst")
+roughness = 1.0
+normal_enabled = true
+normal_texture = ExtResource("13_sst_n")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_clay"]
+albedo_color = Color(1.0, 0.84, 0.68, 1)
+albedo_texture = ExtResource("12_sst")
+roughness = 1.0
+normal_enabled = true
+normal_texture = ExtResource("13_sst_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone_block"]
+albedo_color = Color(0.95, 0.86, 0.74, 1)
+albedo_texture = ExtResource("10_conc")
+roughness = 1.0
+normal_enabled = true
+normal_texture = ExtResource("11_conc_n")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_iron"]
+albedo_color = Color(0.12, 0.11, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_arch"]
+albedo_color = Color(0.12, 0.09, 0.07, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_obelisk"]
+albedo_color = Color(0.3, 0.27, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_sand_dark"]
+albedo_color = Color(0.66, 0.52, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_banner_red"]
+albedo_color = Color(0.72, 0.14, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_banner_blue"]
+albedo_color = Color(0.15, 0.32, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_banner_green"]
+albedo_color = Color(0.2, 0.52, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_banner_yellow"]
+albedo_color = Color(0.9, 0.84, 0.55, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(0.85, 0.68, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_sand")
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxShape3D" id="Shape_1"]
+size = Vector3(120, 1, 120)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_stone")
+size = Vector3(4.225, 3.6, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_2"]
+size = Vector3(4.225, 3.6, 1.6)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("Mat_stone_block")
+size = Vector3(4.225, 0.3, 1.9)
+
+[sub_resource type="BoxShape3D" id="Shape_3"]
+size = Vector3(4.225, 8.4, 1.6)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_banner_red")
+size = Vector3(1.3, 2.4, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_gold")
+size = Vector3(0.5, 0.5, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("Mat_banner_blue")
+size = Vector3(1.3, 2.4, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_7"]
+material = SubResource("Mat_banner_green")
+size = Vector3(1.3, 2.4, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_8"]
+material = SubResource("Mat_banner_yellow")
+size = Vector3(1.3, 2.4, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_9"]
+material = SubResource("Mat_arch")
+size = Vector3(4, 2.8, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_10"]
+material = SubResource("Mat_iron")
+size = Vector3(0.08, 2.8, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_11"]
+material = SubResource("Mat_stone_block")
+size = Vector3(4.6, 0.35, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_12"]
+material = SubResource("Mat_stone")
+size = Vector3(4.519, 4.4, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_13"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(4.814, 5.75, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_14"]
+material = SubResource("Mat_stone")
+size = Vector3(5.108, 7.1, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_15"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(5.402, 8.45, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_16"]
+material = SubResource("Mat_stone")
+size = Vector3(5.696, 9.8, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_17"]
+material = SubResource("Mat_stone")
+size = Vector3(6.11, 16.15, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_18"]
+material = SubResource("Mat_arch")
+size = Vector3(2.75, 3.2, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_19"]
+material = SubResource("Mat_banner_red")
+size = Vector3(2, 4.6, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_20"]
+material = SubResource("Mat_gold")
+size = Vector3(0.8, 0.8, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_21"]
+material = SubResource("Mat_banner_blue")
+size = Vector3(2, 4.6, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_22"]
+material = SubResource("Mat_banner_green")
+size = Vector3(2, 4.6, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_23"]
+material = SubResource("Mat_banner_yellow")
+size = Vector3(2, 4.6, 0.08)
+
+[sub_resource type="CylinderMesh" id="Mesh_24"]
+material = SubResource("Mat_obelisk")
+top_radius = 0.12
+bottom_radius = 0.6
+height = 7
+radial_segments = 4
+
+[sub_resource type="BoxMesh" id="Mesh_25"]
+material = SubResource("Mat_iron")
+size = Vector3(3.2, 0.02, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_26"]
+material = SubResource("Mat_stone_dark")
+size = Vector3(0.07, 0.03, 1.3)
+
+[sub_resource type="CylinderMesh" id="Mesh_27"]
+material = SubResource("Mat_sand_dark")
+top_radius = 4.2
+bottom_radius = 4.2
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Mesh_28"]
+material = SubResource("Mat_sand")
+top_radius = 3.7
+bottom_radius = 3.7
+height = 0.01
+radial_segments = 48
+
+[sub_resource type="BoxMesh" id="Mesh_29"]
+material = SubResource("Mat_earth")
+size = Vector3(7, 5.46, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_4"]
+size = Vector3(7, 5.46, 1.6)
+
+[sub_resource type="BoxMesh" id="Mesh_30"]
+material = SubResource("Mat_earth")
+size = Vector3(2.8, 6.5, 1.44)
+
+[sub_resource type="BoxShape3D" id="Shape_5"]
+size = Vector3(2.8, 6.5, 1.44)
+
+[sub_resource type="BoxMesh" id="Mesh_31"]
+material = SubResource("Mat_earth")
+size = Vector3(2.1, 0.5, 1.36)
+
+[sub_resource type="BoxShape3D" id="Shape_6"]
+size = Vector3(2.1, 0.5, 1.36)
+
+[sub_resource type="BoxMesh" id="Mesh_32"]
+material = SubResource("Mat_earth")
+size = Vector3(7, 4.62, 1.8)
+
+[sub_resource type="BoxShape3D" id="Shape_7"]
+size = Vector3(7, 4.62, 1.8)
+
+[sub_resource type="BoxMesh" id="Mesh_33"]
+material = SubResource("Mat_earth")
+size = Vector3(2.8, 5.5, 1.62)
+
+[sub_resource type="BoxShape3D" id="Shape_8"]
+size = Vector3(2.8, 5.5, 1.62)
+
+[sub_resource type="BoxMesh" id="Mesh_34"]
+material = SubResource("Mat_earth")
+size = Vector3(2.1, 0.5, 1.53)
+
+[sub_resource type="BoxShape3D" id="Shape_9"]
+size = Vector3(2.1, 0.5, 1.53)
+
+[sub_resource type="BoxMesh" id="Mesh_35"]
+material = SubResource("Mat_earth")
+size = Vector3(6.5, 4.2, 1.6)
+
+[sub_resource type="BoxShape3D" id="Shape_10"]
+size = Vector3(6.5, 4.2, 1.6)
+
+[sub_resource type="BoxMesh" id="Mesh_36"]
+material = SubResource("Mat_earth")
+size = Vector3(2.6, 5, 1.44)
+
+[sub_resource type="BoxShape3D" id="Shape_11"]
+size = Vector3(2.6, 5, 1.44)
+
+[sub_resource type="BoxMesh" id="Mesh_37"]
+material = SubResource("Mat_earth")
+size = Vector3(1.95, 0.5, 1.36)
+
+[sub_resource type="BoxShape3D" id="Shape_12"]
+size = Vector3(1.95, 0.5, 1.36)
+
+[sub_resource type="BoxMesh" id="Mesh_38"]
+material = SubResource("Mat_stone_block")
+size = Vector3(3, 2.2, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_13"]
+size = Vector3(3, 2.2, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_39"]
+material = SubResource("Mat_clay")
+size = Vector3(2.8, 1.3, 1.4)
+
+[sub_resource type="BoxShape3D" id="Shape_14"]
+size = Vector3(2.8, 1.3, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_40"]
+material = SubResource("Mat_clay")
+size = Vector3(1.4, 1, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_15"]
+size = Vector3(1.4, 1, 3)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.95, 1.571, 0)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 140.0
+
+[node name="Arena" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Arena"]
+
+[node name="Sand" type="MeshInstance3D" parent="Arena/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("Mesh_1")
+
+[node name="SandShape" type="CollisionShape3D" parent="Arena/Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.5, 0)
+shape = SubResource("Shape_1")
+
+[node name="ArenaWall" type="StaticBody3D" parent="Arena"]
+
+[node name="Wall1" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.014, 1.8, 30.73)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall1Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.014, 1.8, 30.73)
+shape = SubResource("Shape_2")
+
+[node name="Cap1" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.014, 3.75, 30.73)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier1" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.014, 7.8, 30.73)
+shape = SubResource("Shape_3")
+
+[node name="Wall2" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.009, 1.8, 30.21)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall2Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.009, 1.8, 30.21)
+shape = SubResource("Shape_2")
+
+[node name="Cap2" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.009, 3.75, 30.21)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier2" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.009, 7.8, 30.21)
+shape = SubResource("Shape_3")
+
+[node name="Wall3" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 9.9, 1.8, 29.17)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall3Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 9.9, 1.8, 29.17)
+shape = SubResource("Shape_2")
+
+[node name="Cap3" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 9.9, 3.75, 29.17)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier3" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 9.9, 7.8, 29.17)
+shape = SubResource("Shape_3")
+
+[node name="Wall4" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 13.62, 1.8, 27.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall4Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 13.62, 1.8, 27.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap4" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 13.62, 3.75, 27.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier4" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 13.62, 7.8, 27.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall5" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 17.11, 1.8, 25.61)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall5Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 17.11, 1.8, 25.61)
+shape = SubResource("Shape_2")
+
+[node name="Cap5" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 17.11, 3.75, 25.61)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier5" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 17.11, 7.8, 25.61)
+shape = SubResource("Shape_3")
+
+[node name="Wall6" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 20.31, 1.8, 23.16)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall6Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 20.31, 1.8, 23.16)
+shape = SubResource("Shape_2")
+
+[node name="Cap6" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 20.31, 3.75, 23.16)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier6" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 20.31, 7.8, 23.16)
+shape = SubResource("Shape_3")
+
+[node name="Wall7" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 23.16, 1.8, 20.31)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall7Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 23.16, 1.8, 20.31)
+shape = SubResource("Shape_2")
+
+[node name="Cap7" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 23.16, 3.75, 20.31)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier7" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 23.16, 7.8, 20.31)
+shape = SubResource("Shape_3")
+
+[node name="Wall8" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 25.61, 1.8, 17.11)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall8Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 25.61, 1.8, 17.11)
+shape = SubResource("Shape_2")
+
+[node name="Cap8" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 25.61, 3.75, 17.11)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier8" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 25.61, 7.8, 17.11)
+shape = SubResource("Shape_3")
+
+[node name="Wall9" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 27.62, 1.8, 13.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall9Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 27.62, 1.8, 13.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap9" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 27.62, 3.75, 13.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier9" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 27.62, 7.8, 13.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall10" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 29.17, 1.8, 9.9)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall10Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 29.17, 1.8, 9.9)
+shape = SubResource("Shape_2")
+
+[node name="Cap10" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 29.17, 3.75, 9.9)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier10" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 29.17, 7.8, 9.9)
+shape = SubResource("Shape_3")
+
+[node name="Wall11" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 30.21, 1.8, 6.009)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall11Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 30.21, 1.8, 6.009)
+shape = SubResource("Shape_2")
+
+[node name="Cap11" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 30.21, 3.75, 6.009)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier11" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 30.21, 7.8, 6.009)
+shape = SubResource("Shape_3")
+
+[node name="Wall12" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 30.73, 1.8, 2.014)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall12Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 30.73, 1.8, 2.014)
+shape = SubResource("Shape_2")
+
+[node name="Cap12" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 30.73, 3.75, 2.014)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier12" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 30.73, 7.8, 2.014)
+shape = SubResource("Shape_3")
+
+[node name="Wall13" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 30.73, 1.8, -2.014)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall13Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 30.73, 1.8, -2.014)
+shape = SubResource("Shape_2")
+
+[node name="Cap13" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 30.73, 3.75, -2.014)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier13" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 30.73, 7.8, -2.014)
+shape = SubResource("Shape_3")
+
+[node name="Wall14" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 30.21, 1.8, -6.009)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall14Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 30.21, 1.8, -6.009)
+shape = SubResource("Shape_2")
+
+[node name="Cap14" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 30.21, 3.75, -6.009)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier14" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 30.21, 7.8, -6.009)
+shape = SubResource("Shape_3")
+
+[node name="Wall15" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 29.17, 1.8, -9.9)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall15Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 29.17, 1.8, -9.9)
+shape = SubResource("Shape_2")
+
+[node name="Cap15" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 29.17, 3.75, -9.9)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier15" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 29.17, 7.8, -9.9)
+shape = SubResource("Shape_3")
+
+[node name="Wall16" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 27.62, 1.8, -13.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall16Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 27.62, 1.8, -13.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap16" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 27.62, 3.75, -13.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier16" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 27.62, 7.8, -13.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall17" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 25.61, 1.8, -17.11)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall17Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 25.61, 1.8, -17.11)
+shape = SubResource("Shape_2")
+
+[node name="Cap17" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 25.61, 3.75, -17.11)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier17" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 25.61, 7.8, -17.11)
+shape = SubResource("Shape_3")
+
+[node name="Wall18" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 23.16, 1.8, -20.31)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall18Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 23.16, 1.8, -20.31)
+shape = SubResource("Shape_2")
+
+[node name="Cap18" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 23.16, 3.75, -20.31)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier18" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 23.16, 7.8, -20.31)
+shape = SubResource("Shape_3")
+
+[node name="Wall19" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 20.31, 1.8, -23.16)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall19Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 20.31, 1.8, -23.16)
+shape = SubResource("Shape_2")
+
+[node name="Cap19" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 20.31, 3.75, -23.16)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier19" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 20.31, 7.8, -23.16)
+shape = SubResource("Shape_3")
+
+[node name="Wall20" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 17.11, 1.8, -25.61)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall20Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 17.11, 1.8, -25.61)
+shape = SubResource("Shape_2")
+
+[node name="Cap20" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 17.11, 3.75, -25.61)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier20" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 17.11, 7.8, -25.61)
+shape = SubResource("Shape_3")
+
+[node name="Wall21" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 13.62, 1.8, -27.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall21Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 13.62, 1.8, -27.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap21" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 13.62, 3.75, -27.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier21" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 13.62, 7.8, -27.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall22" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 9.9, 1.8, -29.17)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall22Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 9.9, 1.8, -29.17)
+shape = SubResource("Shape_2")
+
+[node name="Cap22" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 9.9, 3.75, -29.17)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier22" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 9.9, 7.8, -29.17)
+shape = SubResource("Shape_3")
+
+[node name="Wall23" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.009, 1.8, -30.21)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall23Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.009, 1.8, -30.21)
+shape = SubResource("Shape_2")
+
+[node name="Cap23" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.009, 3.75, -30.21)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier23" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.009, 7.8, -30.21)
+shape = SubResource("Shape_3")
+
+[node name="Wall24" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.014, 1.8, -30.73)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall24Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.014, 1.8, -30.73)
+shape = SubResource("Shape_2")
+
+[node name="Cap24" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.014, 3.75, -30.73)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier24" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.014, 7.8, -30.73)
+shape = SubResource("Shape_3")
+
+[node name="Wall25" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.014, 1.8, -30.73)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall25Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.014, 1.8, -30.73)
+shape = SubResource("Shape_2")
+
+[node name="Cap25" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.014, 3.75, -30.73)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier25" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.014, 7.8, -30.73)
+shape = SubResource("Shape_3")
+
+[node name="Wall26" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.009, 1.8, -30.21)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall26Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.009, 1.8, -30.21)
+shape = SubResource("Shape_2")
+
+[node name="Cap26" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.009, 3.75, -30.21)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier26" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.009, 7.8, -30.21)
+shape = SubResource("Shape_3")
+
+[node name="Wall27" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -9.9, 1.8, -29.17)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall27Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -9.9, 1.8, -29.17)
+shape = SubResource("Shape_2")
+
+[node name="Cap27" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -9.9, 3.75, -29.17)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier27" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -9.9, 7.8, -29.17)
+shape = SubResource("Shape_3")
+
+[node name="Wall28" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -13.62, 1.8, -27.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall28Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -13.62, 1.8, -27.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap28" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -13.62, 3.75, -27.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier28" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -13.62, 7.8, -27.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall29" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -17.11, 1.8, -25.61)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall29Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -17.11, 1.8, -25.61)
+shape = SubResource("Shape_2")
+
+[node name="Cap29" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -17.11, 3.75, -25.61)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier29" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -17.11, 7.8, -25.61)
+shape = SubResource("Shape_3")
+
+[node name="Wall30" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -20.31, 1.8, -23.16)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall30Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -20.31, 1.8, -23.16)
+shape = SubResource("Shape_2")
+
+[node name="Cap30" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -20.31, 3.75, -23.16)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier30" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -20.31, 7.8, -23.16)
+shape = SubResource("Shape_3")
+
+[node name="Wall31" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -23.16, 1.8, -20.31)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall31Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -23.16, 1.8, -20.31)
+shape = SubResource("Shape_2")
+
+[node name="Cap31" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -23.16, 3.75, -20.31)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier31" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -23.16, 7.8, -20.31)
+shape = SubResource("Shape_3")
+
+[node name="Wall32" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -25.61, 1.8, -17.11)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall32Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -25.61, 1.8, -17.11)
+shape = SubResource("Shape_2")
+
+[node name="Cap32" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -25.61, 3.75, -17.11)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier32" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -25.61, 7.8, -17.11)
+shape = SubResource("Shape_3")
+
+[node name="Wall33" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -27.62, 1.8, -13.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall33Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -27.62, 1.8, -13.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap33" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -27.62, 3.75, -13.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier33" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -27.62, 7.8, -13.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall34" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -29.17, 1.8, -9.9)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall34Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -29.17, 1.8, -9.9)
+shape = SubResource("Shape_2")
+
+[node name="Cap34" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -29.17, 3.75, -9.9)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier34" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -29.17, 7.8, -9.9)
+shape = SubResource("Shape_3")
+
+[node name="Wall35" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -30.21, 1.8, -6.009)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall35Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -30.21, 1.8, -6.009)
+shape = SubResource("Shape_2")
+
+[node name="Cap35" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -30.21, 3.75, -6.009)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier35" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -30.21, 7.8, -6.009)
+shape = SubResource("Shape_3")
+
+[node name="Wall36" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -30.73, 1.8, -2.014)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall36Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -30.73, 1.8, -2.014)
+shape = SubResource("Shape_2")
+
+[node name="Cap36" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -30.73, 3.75, -2.014)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier36" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -30.73, 7.8, -2.014)
+shape = SubResource("Shape_3")
+
+[node name="Wall37" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -30.73, 1.8, 2.014)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall37Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -30.73, 1.8, 2.014)
+shape = SubResource("Shape_2")
+
+[node name="Cap37" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -30.73, 3.75, 2.014)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier37" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -30.73, 7.8, 2.014)
+shape = SubResource("Shape_3")
+
+[node name="Wall38" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -30.21, 1.8, 6.009)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall38Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -30.21, 1.8, 6.009)
+shape = SubResource("Shape_2")
+
+[node name="Cap38" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -30.21, 3.75, 6.009)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier38" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -30.21, 7.8, 6.009)
+shape = SubResource("Shape_3")
+
+[node name="Wall39" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -29.17, 1.8, 9.9)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall39Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -29.17, 1.8, 9.9)
+shape = SubResource("Shape_2")
+
+[node name="Cap39" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -29.17, 3.75, 9.9)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier39" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -29.17, 7.8, 9.9)
+shape = SubResource("Shape_3")
+
+[node name="Wall40" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -27.62, 1.8, 13.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall40Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -27.62, 1.8, 13.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap40" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -27.62, 3.75, 13.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier40" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -27.62, 7.8, 13.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall41" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -25.61, 1.8, 17.11)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall41Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -25.61, 1.8, 17.11)
+shape = SubResource("Shape_2")
+
+[node name="Cap41" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -25.61, 3.75, 17.11)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier41" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -25.61, 7.8, 17.11)
+shape = SubResource("Shape_3")
+
+[node name="Wall42" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -23.16, 1.8, 20.31)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall42Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -23.16, 1.8, 20.31)
+shape = SubResource("Shape_2")
+
+[node name="Cap42" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -23.16, 3.75, 20.31)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier42" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -23.16, 7.8, 20.31)
+shape = SubResource("Shape_3")
+
+[node name="Wall43" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -20.31, 1.8, 23.16)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall43Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -20.31, 1.8, 23.16)
+shape = SubResource("Shape_2")
+
+[node name="Cap43" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -20.31, 3.75, 23.16)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier43" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -20.31, 7.8, 23.16)
+shape = SubResource("Shape_3")
+
+[node name="Wall44" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -17.11, 1.8, 25.61)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall44Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -17.11, 1.8, 25.61)
+shape = SubResource("Shape_2")
+
+[node name="Cap44" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -17.11, 3.75, 25.61)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier44" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -17.11, 7.8, 25.61)
+shape = SubResource("Shape_3")
+
+[node name="Wall45" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -13.62, 1.8, 27.62)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall45Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -13.62, 1.8, 27.62)
+shape = SubResource("Shape_2")
+
+[node name="Cap45" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -13.62, 3.75, 27.62)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier45" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -13.62, 7.8, 27.62)
+shape = SubResource("Shape_3")
+
+[node name="Wall46" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -9.9, 1.8, 29.17)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall46Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -9.9, 1.8, 29.17)
+shape = SubResource("Shape_2")
+
+[node name="Cap46" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -9.9, 3.75, 29.17)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier46" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -9.9, 7.8, 29.17)
+shape = SubResource("Shape_3")
+
+[node name="Wall47" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.009, 1.8, 30.21)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall47Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.009, 1.8, 30.21)
+shape = SubResource("Shape_2")
+
+[node name="Cap47" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.009, 3.75, 30.21)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier47" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.009, 7.8, 30.21)
+shape = SubResource("Shape_3")
+
+[node name="Wall48" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.014, 1.8, 30.73)
+mesh = SubResource("Mesh_2")
+
+[node name="Wall48Shape" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.014, 1.8, 30.73)
+shape = SubResource("Shape_2")
+
+[node name="Cap48" type="MeshInstance3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.014, 3.75, 30.73)
+mesh = SubResource("Mesh_3")
+
+[node name="Barrier48" type="CollisionShape3D" parent="Arena/ArenaWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.014, 7.8, 30.73)
+shape = SubResource("Shape_3")
+
+[node name="WallBanners" type="Node3D" parent="Arena"]
+
+[node name="WallBanner1" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 5.841, 2.35, 29.36)
+mesh = SubResource("Mesh_4")
+
+[node name="WallBannerEmblem1" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 5.833, 2.65, 29.33)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner2" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 16.63, 2.35, 24.89)
+mesh = SubResource("Mesh_6")
+
+[node name="WallBannerEmblem2" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 16.61, 2.65, 24.86)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner3" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 24.89, 2.35, 16.63)
+mesh = SubResource("Mesh_7")
+
+[node name="WallBannerEmblem3" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 24.86, 2.65, 16.61)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner6" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 24.89, 2.35, -16.63)
+mesh = SubResource("Mesh_6")
+
+[node name="WallBannerEmblem6" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 24.86, 2.65, -16.61)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner7" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 16.63, 2.35, -24.89)
+mesh = SubResource("Mesh_7")
+
+[node name="WallBannerEmblem7" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 16.61, 2.65, -24.86)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner8" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 5.841, 2.35, -29.36)
+mesh = SubResource("Mesh_8")
+
+[node name="WallBannerEmblem8" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 5.833, 2.65, -29.33)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner9" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -5.841, 2.35, -29.36)
+mesh = SubResource("Mesh_4")
+
+[node name="WallBannerEmblem9" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -5.833, 2.65, -29.33)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner10" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -16.63, 2.35, -24.89)
+mesh = SubResource("Mesh_6")
+
+[node name="WallBannerEmblem10" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -16.61, 2.65, -24.86)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner11" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -24.89, 2.35, -16.63)
+mesh = SubResource("Mesh_7")
+
+[node name="WallBannerEmblem11" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -24.86, 2.65, -16.61)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner14" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -24.89, 2.35, 16.63)
+mesh = SubResource("Mesh_6")
+
+[node name="WallBannerEmblem14" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -24.86, 2.65, 16.61)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner15" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -16.63, 2.35, 24.89)
+mesh = SubResource("Mesh_7")
+
+[node name="WallBannerEmblem15" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -16.61, 2.65, 24.86)
+mesh = SubResource("Mesh_5")
+
+[node name="WallBanner16" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -5.841, 2.35, 29.36)
+mesh = SubResource("Mesh_8")
+
+[node name="WallBannerEmblem16" type="MeshInstance3D" parent="Arena/WallBanners"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -5.833, 2.65, 29.33)
+mesh = SubResource("Mesh_5")
+
+[node name="Gates" type="Node3D" parent="Arena"]
+
+[node name="GateEast" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.98, 1.4, 0)
+mesh = SubResource("Mesh_9")
+
+[node name="GateEastBar1" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, -1.65)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar2" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, -1.1)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar3" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, -0.55)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar4" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, 0)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar5" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, 0.55)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar6" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, 1.1)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastBar7" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.94, 1.4, 1.65)
+mesh = SubResource("Mesh_10")
+
+[node name="GateEastLintel" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.93, 2.95, 0)
+mesh = SubResource("Mesh_11")
+
+[node name="GateWest" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.98, 1.4, 0)
+mesh = SubResource("Mesh_9")
+
+[node name="GateWestBar1" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, -1.65)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar2" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, -1.1)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar3" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, -0.55)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar4" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, 0)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar5" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, 0.55)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar6" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, 1.1)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestBar7" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.94, 1.4, 1.65)
+mesh = SubResource("Mesh_10")
+
+[node name="GateWestLintel" type="MeshInstance3D" parent="Arena/Gates"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -29.93, 2.95, 0)
+mesh = SubResource("Mesh_11")
+
+[node name="Stands" type="Node3D" parent="Arena"]
+
+[node name="Tier1_1" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.139, 2.2, 32.63)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_2" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.379, 2.2, 32.07)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_3" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 10.51, 2.2, 30.96)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_4" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 14.46, 2.2, 29.33)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_5" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 18.17, 2.2, 27.19)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_6" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 21.56, 2.2, 24.59)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_7" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 24.59, 2.2, 21.56)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_8" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 27.19, 2.2, 18.17)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_9" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 29.33, 2.2, 14.46)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_10" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 30.96, 2.2, 10.51)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_11" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 32.07, 2.2, 6.379)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_12" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 32.63, 2.2, 2.139)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_13" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 32.63, 2.2, -2.139)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_14" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 32.07, 2.2, -6.379)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_15" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 30.96, 2.2, -10.51)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_16" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 29.33, 2.2, -14.46)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_17" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 27.19, 2.2, -18.17)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_18" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 24.59, 2.2, -21.56)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_19" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 21.56, 2.2, -24.59)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_20" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 18.17, 2.2, -27.19)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_21" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 14.46, 2.2, -29.33)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_22" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 10.51, 2.2, -30.96)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_23" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.379, 2.2, -32.07)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_24" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.139, 2.2, -32.63)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_25" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.139, 2.2, -32.63)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_26" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.379, 2.2, -32.07)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_27" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -10.51, 2.2, -30.96)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_28" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -14.46, 2.2, -29.33)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_29" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -18.17, 2.2, -27.19)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_30" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -21.56, 2.2, -24.59)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_31" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -24.59, 2.2, -21.56)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_32" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -27.19, 2.2, -18.17)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_33" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -29.33, 2.2, -14.46)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_34" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -30.96, 2.2, -10.51)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_35" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -32.07, 2.2, -6.379)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_36" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -32.63, 2.2, -2.139)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_37" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -32.63, 2.2, 2.139)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_38" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -32.07, 2.2, 6.379)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_39" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -30.96, 2.2, 10.51)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_40" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -29.33, 2.2, 14.46)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_41" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -27.19, 2.2, 18.17)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_42" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -24.59, 2.2, 21.56)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_43" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -21.56, 2.2, 24.59)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_44" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -18.17, 2.2, 27.19)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_45" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -14.46, 2.2, 29.33)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_46" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -10.51, 2.2, 30.96)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_47" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.379, 2.2, 32.07)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier1_48" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.139, 2.2, 32.63)
+mesh = SubResource("Mesh_12")
+
+[node name="Tier2_1" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.283, 2.875, 34.83)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_2" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 6.809, 2.875, 34.23)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_3" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 11.22, 2.875, 33.05)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_4" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 15.44, 2.875, 31.3)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_5" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 19.39, 2.875, 29.02)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_6" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 23.01, 2.875, 26.24)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_7" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 26.24, 2.875, 23.01)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_8" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 29.02, 2.875, 19.39)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_9" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 31.3, 2.875, 15.44)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_10" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 33.05, 2.875, 11.22)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_11" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 34.23, 2.875, 6.809)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_12" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 34.83, 2.875, 2.283)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_13" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 34.83, 2.875, -2.283)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_14" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 34.23, 2.875, -6.809)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_15" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 33.05, 2.875, -11.22)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_16" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 31.3, 2.875, -15.44)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_17" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 29.02, 2.875, -19.39)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_18" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 26.24, 2.875, -23.01)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_19" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 23.01, 2.875, -26.24)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_20" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 19.39, 2.875, -29.02)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_21" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 15.44, 2.875, -31.3)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_22" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 11.22, 2.875, -33.05)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_23" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 6.809, 2.875, -34.23)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_24" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.283, 2.875, -34.83)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_25" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.283, 2.875, -34.83)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_26" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -6.809, 2.875, -34.23)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_27" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -11.22, 2.875, -33.05)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_28" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -15.44, 2.875, -31.3)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_29" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -19.39, 2.875, -29.02)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_30" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -23.01, 2.875, -26.24)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_31" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -26.24, 2.875, -23.01)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_32" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -29.02, 2.875, -19.39)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_33" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -31.3, 2.875, -15.44)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_34" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -33.05, 2.875, -11.22)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_35" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -34.23, 2.875, -6.809)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_36" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -34.83, 2.875, -2.283)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_37" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -34.83, 2.875, 2.283)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_38" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -34.23, 2.875, 6.809)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_39" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -33.05, 2.875, 11.22)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_40" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -31.3, 2.875, 15.44)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_41" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -29.02, 2.875, 19.39)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_42" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -26.24, 2.875, 23.01)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_43" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -23.01, 2.875, 26.24)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_44" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -19.39, 2.875, 29.02)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_45" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -15.44, 2.875, 31.3)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_46" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -11.22, 2.875, 33.05)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_47" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -6.809, 2.875, 34.23)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier2_48" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.283, 2.875, 34.83)
+mesh = SubResource("Mesh_13")
+
+[node name="Tier3_1" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.426, 3.55, 37.02)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_2" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 7.238, 3.55, 36.39)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_3" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 11.93, 3.55, 35.13)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_4" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 16.41, 3.55, 33.27)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_5" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 20.61, 3.55, 30.85)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_6" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 24.46, 3.55, 27.89)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_7" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 27.89, 3.55, 24.46)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_8" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 30.85, 3.55, 20.61)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_9" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 33.27, 3.55, 16.41)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_10" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 35.13, 3.55, 11.93)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_11" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 36.39, 3.55, 7.238)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_12" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 37.02, 3.55, 2.426)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_13" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 37.02, 3.55, -2.426)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_14" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 36.39, 3.55, -7.238)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_15" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 35.13, 3.55, -11.93)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_16" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 33.27, 3.55, -16.41)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_17" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 30.85, 3.55, -20.61)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_18" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 27.89, 3.55, -24.46)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_19" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 24.46, 3.55, -27.89)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_20" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 20.61, 3.55, -30.85)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_21" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 16.41, 3.55, -33.27)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_22" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 11.93, 3.55, -35.13)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_23" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 7.238, 3.55, -36.39)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_24" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.426, 3.55, -37.02)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_25" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.426, 3.55, -37.02)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_26" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -7.238, 3.55, -36.39)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_27" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -11.93, 3.55, -35.13)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_28" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -16.41, 3.55, -33.27)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_29" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -20.61, 3.55, -30.85)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_30" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -24.46, 3.55, -27.89)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_31" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -27.89, 3.55, -24.46)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_32" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -30.85, 3.55, -20.61)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_33" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -33.27, 3.55, -16.41)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_34" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -35.13, 3.55, -11.93)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_35" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -36.39, 3.55, -7.238)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_36" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -37.02, 3.55, -2.426)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_37" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -37.02, 3.55, 2.426)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_38" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -36.39, 3.55, 7.238)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_39" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -35.13, 3.55, 11.93)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_40" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -33.27, 3.55, 16.41)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_41" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -30.85, 3.55, 20.61)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_42" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -27.89, 3.55, 24.46)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_43" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -24.46, 3.55, 27.89)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_44" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -20.61, 3.55, 30.85)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_45" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -16.41, 3.55, 33.27)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_46" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -11.93, 3.55, 35.13)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_47" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -7.238, 3.55, 36.39)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier3_48" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.426, 3.55, 37.02)
+mesh = SubResource("Mesh_14")
+
+[node name="Tier4_1" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.57, 4.225, 39.22)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_2" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 7.667, 4.225, 38.54)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_3" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 12.63, 4.225, 37.21)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_4" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 17.38, 4.225, 35.25)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_5" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 21.83, 4.225, 32.68)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_6" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 25.91, 4.225, 29.55)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_7" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 29.55, 4.225, 25.91)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_8" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 32.68, 4.225, 21.83)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_9" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 35.25, 4.225, 17.38)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_10" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 37.21, 4.225, 12.63)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_11" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 38.54, 4.225, 7.667)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_12" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 39.22, 4.225, 2.57)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_13" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 39.22, 4.225, -2.57)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_14" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 38.54, 4.225, -7.667)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_15" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 37.21, 4.225, -12.63)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_16" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 35.25, 4.225, -17.38)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_17" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 32.68, 4.225, -21.83)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_18" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 29.55, 4.225, -25.91)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_19" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 25.91, 4.225, -29.55)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_20" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 21.83, 4.225, -32.68)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_21" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 17.38, 4.225, -35.25)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_22" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 12.63, 4.225, -37.21)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_23" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 7.667, 4.225, -38.54)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_24" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.57, 4.225, -39.22)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_25" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.57, 4.225, -39.22)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_26" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -7.667, 4.225, -38.54)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_27" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -12.63, 4.225, -37.21)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_28" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -17.38, 4.225, -35.25)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_29" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -21.83, 4.225, -32.68)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_30" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -25.91, 4.225, -29.55)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_31" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -29.55, 4.225, -25.91)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_32" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -32.68, 4.225, -21.83)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_33" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -35.25, 4.225, -17.38)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_34" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -37.21, 4.225, -12.63)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_35" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -38.54, 4.225, -7.667)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_36" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -39.22, 4.225, -2.57)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_37" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -39.22, 4.225, 2.57)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_38" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -38.54, 4.225, 7.667)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_39" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -37.21, 4.225, 12.63)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_40" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -35.25, 4.225, 17.38)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_41" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -32.68, 4.225, 21.83)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_42" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -29.55, 4.225, 25.91)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_43" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -25.91, 4.225, 29.55)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_44" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -21.83, 4.225, 32.68)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_45" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -17.38, 4.225, 35.25)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_46" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -12.63, 4.225, 37.21)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_47" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -7.667, 4.225, 38.54)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier4_48" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.57, 4.225, 39.22)
+mesh = SubResource("Mesh_15")
+
+[node name="Tier5_1" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.714, 4.9, 41.41)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_2" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 8.096, 4.9, 40.7)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_3" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 13.34, 4.9, 39.3)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_4" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 18.35, 4.9, 37.22)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_5" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 23.06, 4.9, 34.51)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_6" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 27.36, 4.9, 31.2)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_7" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 31.2, 4.9, 27.36)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_8" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 34.51, 4.9, 23.06)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_9" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 37.22, 4.9, 18.35)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_10" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 39.3, 4.9, 13.34)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_11" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 40.7, 4.9, 8.096)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_12" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 41.41, 4.9, 2.714)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_13" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 41.41, 4.9, -2.714)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_14" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 40.7, 4.9, -8.096)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_15" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 39.3, 4.9, -13.34)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_16" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 37.22, 4.9, -18.35)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_17" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 34.51, 4.9, -23.06)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_18" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 31.2, 4.9, -27.36)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_19" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 27.36, 4.9, -31.2)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_20" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 23.06, 4.9, -34.51)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_21" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 18.35, 4.9, -37.22)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_22" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 13.34, 4.9, -39.3)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_23" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 8.096, 4.9, -40.7)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_24" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.714, 4.9, -41.41)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_25" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.714, 4.9, -41.41)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_26" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -8.096, 4.9, -40.7)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_27" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -13.34, 4.9, -39.3)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_28" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -18.35, 4.9, -37.22)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_29" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -23.06, 4.9, -34.51)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_30" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -27.36, 4.9, -31.2)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_31" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -31.2, 4.9, -27.36)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_32" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -34.51, 4.9, -23.06)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_33" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -37.22, 4.9, -18.35)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_34" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -39.3, 4.9, -13.34)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_35" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -40.7, 4.9, -8.096)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_36" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -41.41, 4.9, -2.714)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_37" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -41.41, 4.9, 2.714)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_38" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -40.7, 4.9, 8.096)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_39" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -39.3, 4.9, 13.34)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_40" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -37.22, 4.9, 18.35)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_41" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -34.51, 4.9, 23.06)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_42" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -31.2, 4.9, 27.36)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_43" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -27.36, 4.9, 31.2)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_44" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -23.06, 4.9, 34.51)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_45" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -18.35, 4.9, 37.22)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_46" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -13.34, 4.9, 39.3)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_47" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -8.096, 4.9, 40.7)
+mesh = SubResource("Mesh_16")
+
+[node name="Tier5_48" type="MeshInstance3D" parent="Arena/Stands"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.714, 4.9, 41.41)
+mesh = SubResource("Mesh_16")
+
+[node name="OuterWall" type="Node3D" parent="Arena"]
+
+[node name="Outer1" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.924, 8.075, 44.6)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch1" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, 0.9979, 2.857, 12.75, 43.59)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner1" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 12.95, 43.63)
+mesh = SubResource("Mesh_19")
+
+[node name="BannerEmblem1" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 13.55, 43.58)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer2" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 8.721, 8.075, 43.84)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch2" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, 0.9808, 8.522, 12.75, 42.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer3" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 14.37, 8.075, 42.33)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch3" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, 0.9469, 14.04, 12.75, 41.36)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer4" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 19.77, 8.075, 40.09)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch4" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, 0.8969, 19.32, 12.75, 39.18)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer5" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 24.83, 8.075, 37.17)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch5" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, 0.8315, 24.27, 12.75, 36.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner5" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 21.81, 12.95, 37.78)
+mesh = SubResource("Mesh_21")
+
+[node name="BannerEmblem5" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 21.79, 13.55, 37.74)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer6" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 29.47, 8.075, 33.61)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch6" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, 0.7518, 28.8, 12.75, 32.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer7" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 33.61, 8.075, 29.47)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch7" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, 0.6593, 32.84, 12.75, 28.8)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer8" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 37.17, 8.075, 24.83)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch8" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, 0.5556, 36.32, 12.75, 24.27)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer9" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 40.09, 8.075, 19.77)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch9" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, 0.4423, 39.18, 12.75, 19.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner9" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 37.78, 12.95, 21.82)
+mesh = SubResource("Mesh_22")
+
+[node name="BannerEmblem9" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 37.74, 13.55, 21.79)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer10" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 42.33, 8.075, 14.37)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch10" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, 0.3214, 41.36, 12.75, 14.04)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer11" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 43.84, 8.075, 8.721)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch11" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, 0.1951, 42.84, 12.75, 8.522)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer12" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 44.6, 8.075, 2.924)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch12" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, 0.0654, 43.59, 12.75, 2.857)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer13" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 44.6, 8.075, -2.924)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch13" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.0654, 0, 0.9979, 0, 1, 0, -0.9979, 0, -0.0654, 43.59, 12.75, -2.857)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner13" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 43.63, 12.95, 0)
+mesh = SubResource("Mesh_23")
+
+[node name="BannerEmblem13" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 43.58, 13.55, 0)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer14" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 43.84, 8.075, -8.721)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch14" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.1951, 0, 0.9808, 0, 1, 0, -0.9808, 0, -0.1951, 42.84, 12.75, -8.522)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer15" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 42.33, 8.075, -14.37)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch15" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.3214, 0, 0.9469, 0, 1, 0, -0.9469, 0, -0.3214, 41.36, 12.75, -14.04)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer16" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 40.09, 8.075, -19.77)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch16" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.4423, 0, 0.8969, 0, 1, 0, -0.8969, 0, -0.4423, 39.18, 12.75, -19.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer17" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 37.17, 8.075, -24.83)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch17" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5556, 0, 0.8315, 0, 1, 0, -0.8315, 0, -0.5556, 36.32, 12.75, -24.27)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner17" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 37.78, 12.95, -21.81)
+mesh = SubResource("Mesh_19")
+
+[node name="BannerEmblem17" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 37.74, 13.55, -21.79)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer18" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 33.61, 8.075, -29.47)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch18" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.6593, 0, 0.7518, 0, 1, 0, -0.7518, 0, -0.6593, 32.84, 12.75, -28.8)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer19" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 29.47, 8.075, -33.61)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch19" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.7518, 0, 0.6593, 0, 1, 0, -0.6593, 0, -0.7518, 28.8, 12.75, -32.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer20" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 24.83, 8.075, -37.17)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch20" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8315, 0, 0.5556, 0, 1, 0, -0.5556, 0, -0.8315, 24.27, 12.75, -36.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer21" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 19.77, 8.075, -40.09)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch21" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8969, 0, 0.4423, 0, 1, 0, -0.4423, 0, -0.8969, 19.32, 12.75, -39.18)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner21" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 21.81, 12.95, -37.78)
+mesh = SubResource("Mesh_21")
+
+[node name="BannerEmblem21" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 21.79, 13.55, -37.74)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer22" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 14.37, 8.075, -42.33)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch22" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9469, 0, 0.3214, 0, 1, 0, -0.3214, 0, -0.9469, 14.04, 12.75, -41.36)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer23" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 8.721, 8.075, -43.84)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch23" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9808, 0, 0.1951, 0, 1, 0, -0.1951, 0, -0.9808, 8.522, 12.75, -42.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer24" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.924, 8.075, -44.6)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch24" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9979, 0, 0.0654, 0, 1, 0, -0.0654, 0, -0.9979, 2.857, 12.75, -43.59)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer25" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.924, 8.075, -44.6)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch25" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, -0.9979, -2.857, 12.75, -43.59)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner25" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 12.95, -43.63)
+mesh = SubResource("Mesh_22")
+
+[node name="BannerEmblem25" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 13.55, -43.58)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer26" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -8.721, 8.075, -43.84)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch26" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, -0.9808, -8.522, 12.75, -42.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer27" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -14.37, 8.075, -42.33)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch27" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, -0.9469, -14.04, 12.75, -41.36)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer28" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -19.77, 8.075, -40.09)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch28" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, -0.8969, -19.32, 12.75, -39.18)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer29" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -24.83, 8.075, -37.17)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch29" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, -0.8315, -24.27, 12.75, -36.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner29" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.866, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866, -21.82, 12.95, -37.78)
+mesh = SubResource("Mesh_23")
+
+[node name="BannerEmblem29" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.866, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866, -21.79, 13.55, -37.74)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer30" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -29.47, 8.075, -33.61)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch30" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, -0.7518, -28.8, 12.75, -32.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer31" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -33.61, 8.075, -29.47)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch31" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, -0.6593, -32.84, 12.75, -28.8)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer32" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -37.17, 8.075, -24.83)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch32" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, -0.5556, -36.32, 12.75, -24.27)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer33" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -40.09, 8.075, -19.77)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch33" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, -0.4423, -39.18, 12.75, -19.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner33" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, -37.78, 12.95, -21.82)
+mesh = SubResource("Mesh_19")
+
+[node name="BannerEmblem33" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.5, 0, -0.866, 0, 1, 0, 0.866, 0, -0.5, -37.74, 13.55, -21.79)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer34" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -42.33, 8.075, -14.37)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch34" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, -0.3214, -41.36, 12.75, -14.04)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer35" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -43.84, 8.075, -8.721)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch35" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, -0.1951, -42.84, 12.75, -8.522)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer36" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -44.6, 8.075, -2.924)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch36" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(-0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, -0.0654, -43.59, 12.75, -2.857)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer37" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -44.6, 8.075, 2.924)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch37" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.0654, 0, -0.9979, 0, 1, 0, 0.9979, 0, 0.0654, -43.59, 12.75, 2.857)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner37" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -43.63, 12.95, 0)
+mesh = SubResource("Mesh_21")
+
+[node name="BannerEmblem37" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -43.58, 13.55, 0)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer38" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -43.84, 8.075, 8.721)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch38" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.1951, 0, -0.9808, 0, 1, 0, 0.9808, 0, 0.1951, -42.84, 12.75, 8.522)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer39" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -42.33, 8.075, 14.37)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch39" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.3214, 0, -0.9469, 0, 1, 0, 0.9469, 0, 0.3214, -41.36, 12.75, 14.04)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer40" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -40.09, 8.075, 19.77)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch40" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.4423, 0, -0.8969, 0, 1, 0, 0.8969, 0, 0.4423, -39.18, 12.75, 19.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer41" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -37.17, 8.075, 24.83)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch41" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5556, 0, -0.8315, 0, 1, 0, 0.8315, 0, 0.5556, -36.32, 12.75, 24.27)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner41" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -37.78, 12.95, 21.82)
+mesh = SubResource("Mesh_22")
+
+[node name="BannerEmblem41" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -37.74, 13.55, 21.79)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer42" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -33.61, 8.075, 29.47)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch42" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.6593, 0, -0.7518, 0, 1, 0, 0.7518, 0, 0.6593, -32.84, 12.75, 28.8)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer43" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -29.47, 8.075, 33.61)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch43" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.7518, 0, -0.6593, 0, 1, 0, 0.6593, 0, 0.7518, -28.8, 12.75, 32.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer44" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -24.83, 8.075, 37.17)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch44" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8315, 0, -0.5556, 0, 1, 0, 0.5556, 0, 0.8315, -24.27, 12.75, 36.32)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer45" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -19.77, 8.075, 40.09)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch45" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.8969, 0, -0.4423, 0, 1, 0, 0.4423, 0, 0.8969, -19.32, 12.75, 39.18)
+mesh = SubResource("Mesh_18")
+
+[node name="Banner45" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -21.82, 12.95, 37.78)
+mesh = SubResource("Mesh_23")
+
+[node name="BannerEmblem45" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -21.79, 13.55, 37.74)
+mesh = SubResource("Mesh_20")
+
+[node name="Outer46" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -14.37, 8.075, 42.33)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch46" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9469, 0, -0.3214, 0, 1, 0, 0.3214, 0, 0.9469, -14.04, 12.75, 41.36)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer47" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -8.721, 8.075, 43.84)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch47" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9808, 0, -0.1951, 0, 1, 0, 0.1951, 0, 0.9808, -8.522, 12.75, 42.84)
+mesh = SubResource("Mesh_18")
+
+[node name="Outer48" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.924, 8.075, 44.6)
+mesh = SubResource("Mesh_17")
+
+[node name="Arch48" type="MeshInstance3D" parent="Arena/OuterWall"]
+transform = Transform3D(0.9979, 0, -0.0654, 0, 1, 0, 0.0654, 0, 0.9979, -2.857, 12.75, 43.59)
+mesh = SubResource("Mesh_18")
+
+[node name="Obelisks" type="Node3D" parent="Arena"]
+
+[node name="Obelisk1" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0, 7.1, 30.8)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk2" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 15.4, 7.1, 26.67)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk3" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 26.67, 7.1, 15.4)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk4" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 30.8, 7.1, 0)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk5" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 26.67, 7.1, -15.4)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk6" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 15.4, 7.1, -26.67)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk7" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 0, 7.1, -30.8)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk8" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -15.4, 7.1, -26.67)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk9" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -26.67, 7.1, -15.4)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk10" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -30.8, 7.1, 0)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk11" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -26.67, 7.1, 15.4)
+mesh = SubResource("Mesh_24")
+
+[node name="Obelisk12" type="MeshInstance3D" parent="Arena/Obelisks"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -15.4, 7.1, 26.67)
+mesh = SubResource("Mesh_24")
+
+[node name="FloorDetails" type="Node3D" parent="Arena"]
+
+[node name="GrateNE" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 8.5, 0.01, -8.5)
+mesh = SubResource("Mesh_25")
+
+[node name="GrateNERib1" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 7.651, 0.025, -7.652)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNERib2" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 8.076, 0.025, -8.076)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNERib3" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 8.5, 0.025, -8.5)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNERib4" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 8.924, 0.025, -8.924)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNERib5" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 9.349, 0.025, -9.348)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNW" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -8.5, 0.01, -8.5)
+mesh = SubResource("Mesh_25")
+
+[node name="GrateNWRib1" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -9.349, 0.025, -9.348)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNWRib2" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -8.924, 0.025, -8.924)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNWRib3" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -8.5, 0.025, -8.5)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNWRib4" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -8.076, 0.025, -8.076)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateNWRib5" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, -7.651, 0.025, -7.652)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSE" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 8.5, 0.01, 8.5)
+mesh = SubResource("Mesh_25")
+
+[node name="GrateSERib1" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 7.651, 0.025, 7.652)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSERib2" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 8.076, 0.025, 8.076)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSERib3" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 8.5, 0.025, 8.5)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSERib4" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 8.924, 0.025, 8.924)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSERib5" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 9.349, 0.025, 9.348)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSW" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -8.5, 0.01, 8.5)
+mesh = SubResource("Mesh_25")
+
+[node name="GrateSWRib1" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -9.349, 0.025, 9.348)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSWRib2" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -8.924, 0.025, 8.924)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSWRib3" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -8.5, 0.025, 8.5)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSWRib4" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -8.076, 0.025, 8.076)
+mesh = SubResource("Mesh_26")
+
+[node name="GrateSWRib5" type="MeshInstance3D" parent="Arena/FloorDetails"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, -7.651, 0.025, 7.652)
+mesh = SubResource("Mesh_26")
+
+[node name="CentreRing" type="MeshInstance3D" parent="Arena/FloorDetails"]
+position = Vector3(0, 0.005, 0)
+mesh = SubResource("Mesh_27")
+
+[node name="CentreDisc" type="MeshInstance3D" parent="Arena/FloorDetails"]
+position = Vector3(0, 0.008, 0)
+mesh = SubResource("Mesh_28")
+
+[node name="Cover" type="Node3D" parent="Arena"]
+
+[node name="Tall" type="Node3D" parent="Arena/Cover"]
+
+[node name="Medium" type="Node3D" parent="Arena/Cover"]
+
+[node name="Low" type="Node3D" parent="Arena/Cover"]
+
+[node name="EarthWallNE" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(10.6, 0, -10.6)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 0, 2.73, 0)
+mesh = SubResource("Mesh_29")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 0, 2.73, 0)
+shape = SubResource("Shape_4")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 1.386, 3.25, 1.385)
+mesh = SubResource("Mesh_30")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 1.386, 3.25, 1.385)
+shape = SubResource("Shape_5")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7418, 0, -0.6706, 0, 1, 0, 0.6706, 0, 0.7418, -1.585, 5.71, -1.583)
+mesh = SubResource("Mesh_31")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNE"]
+transform = Transform3D(0.7418, 0, -0.6706, 0, 1, 0, 0.6706, 0, 0.7418, -1.585, 5.71, -1.583)
+shape = SubResource("Shape_6")
+
+[node name="EarthWallNW" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(-10.6, 0, -10.6)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 0, 2.73, 0)
+mesh = SubResource("Mesh_29")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 0, 2.73, 0)
+shape = SubResource("Shape_4")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 1.386, 3.25, -1.385)
+mesh = SubResource("Mesh_30")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 1.386, 3.25, -1.385)
+shape = SubResource("Shape_5")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.6712, 0, 0.7413, 0, 1, 0, -0.7413, 0, 0.6712, -1.585, 5.71, 1.583)
+mesh = SubResource("Mesh_31")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallNW"]
+transform = Transform3D(0.6712, 0, 0.7413, 0, 1, 0, -0.7413, 0, 0.6712, -1.585, 5.71, 1.583)
+shape = SubResource("Shape_6")
+
+[node name="EarthWallSE" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(10.6, 0, 10.6)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 0, 2.73, 0)
+mesh = SubResource("Mesh_29")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 0, 2.73, 0)
+shape = SubResource("Shape_4")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 1.386, 3.25, -1.385)
+mesh = SubResource("Mesh_30")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.7074, 0, 0.7068, 0, 1, 0, -0.7068, 0, 0.7074, 1.386, 3.25, -1.385)
+shape = SubResource("Shape_5")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.6712, 0, 0.7413, 0, 1, 0, -0.7413, 0, 0.6712, -1.585, 5.71, 1.583)
+mesh = SubResource("Mesh_31")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSE"]
+transform = Transform3D(0.6712, 0, 0.7413, 0, 1, 0, -0.7413, 0, 0.6712, -1.585, 5.71, 1.583)
+shape = SubResource("Shape_6")
+
+[node name="EarthWallSW" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(-10.6, 0, 10.6)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 0, 2.73, 0)
+mesh = SubResource("Mesh_29")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 0, 2.73, 0)
+shape = SubResource("Shape_4")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 1.386, 3.25, 1.385)
+mesh = SubResource("Mesh_30")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7074, 0, -0.7068, 0, 1, 0, 0.7068, 0, 0.7074, 1.386, 3.25, 1.385)
+shape = SubResource("Shape_5")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7418, 0, -0.6706, 0, 1, 0, 0.6706, 0, 0.7418, -1.585, 5.71, -1.583)
+mesh = SubResource("Mesh_31")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthWallSW"]
+transform = Transform3D(0.7418, 0, -0.6706, 0, 1, 0, 0.6706, 0, 0.7418, -1.585, 5.71, -1.583)
+shape = SubResource("Shape_6")
+
+[node name="EarthRidgeEast" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(21, 0, 0)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.31, 0)
+mesh = SubResource("Mesh_32")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.31, 0)
+shape = SubResource("Shape_7")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.75, -1.96)
+mesh = SubResource("Mesh_33")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.75, -1.96)
+shape = SubResource("Shape_8")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(-0.04998, 0, 0.9988, 0, 1, 0, -0.9988, 0, -0.04998, 0, 4.87, 2.24)
+mesh = SubResource("Mesh_34")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeEast"]
+transform = Transform3D(-0.04998, 0, 0.9988, 0, 1, 0, -0.9988, 0, -0.04998, 0, 4.87, 2.24)
+shape = SubResource("Shape_9")
+
+[node name="EarthRidgeWest" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(-21, 0, 0)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.31, 0)
+mesh = SubResource("Mesh_32")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.31, 0)
+shape = SubResource("Shape_7")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.75, -1.96)
+mesh = SubResource("Mesh_33")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 2.75, -1.96)
+shape = SubResource("Shape_8")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(-0.04998, 0, 0.9988, 0, 1, 0, -0.9988, 0, -0.04998, 0, 4.87, 2.24)
+mesh = SubResource("Mesh_34")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthRidgeWest"]
+transform = Transform3D(-0.04998, 0, 0.9988, 0, 1, 0, -0.9988, 0, -0.04998, 0, 4.87, 2.24)
+shape = SubResource("Shape_9")
+
+[node name="EarthScreenSouth" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(0, 0, 14.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("Mesh_35")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0)
+shape = SubResource("Shape_10")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.82, 2.5, -0)
+mesh = SubResource("Mesh_36")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.82, 2.5, -0)
+shape = SubResource("Shape_11")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(0.9988, 0, 0.04998, 0, 1, 0, -0.04998, 0, 0.9988, -2.08, 4.45, 0)
+mesh = SubResource("Mesh_37")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenSouth"]
+transform = Transform3D(0.9988, 0, 0.04998, 0, 1, 0, -0.04998, 0, 0.9988, -2.08, 4.45, 0)
+shape = SubResource("Shape_12")
+
+[node name="EarthScreenNorth" type="StaticBody3D" parent="Arena/Cover/Tall"]
+position = Vector3(0, 0, -14.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0)
+mesh = SubResource("Mesh_35")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, 0)
+shape = SubResource("Shape_10")
+
+[node name="Peak" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.82, 2.5, -0)
+mesh = SubResource("Mesh_36")
+
+[node name="PeakShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.82, 2.5, -0)
+shape = SubResource("Shape_11")
+
+[node name="Ledge" type="MeshInstance3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(0.9988, 0, 0.04998, 0, 1, 0, -0.04998, 0, 0.9988, -2.08, 4.45, 0)
+mesh = SubResource("Mesh_37")
+
+[node name="LedgeShape" type="CollisionShape3D" parent="Arena/Cover/Tall/EarthScreenNorth"]
+transform = Transform3D(0.9988, 0, 0.04998, 0, 1, 0, -0.04998, 0, 0.9988, -2.08, 4.45, 0)
+shape = SubResource("Shape_12")
+
+[node name="StoneBlockNE" type="StaticBody3D" parent="Arena/Cover/Medium"]
+position = Vector3(18.5, 0, -12.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Medium/StoneBlockNE"]
+transform = Transform3D(0.9394, 0, -0.3429, 0, 1, 0, 0.3429, 0, 0.9394, 0, 1.1, 0)
+mesh = SubResource("Mesh_38")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Medium/StoneBlockNE"]
+transform = Transform3D(0.9394, 0, -0.3429, 0, 1, 0, 0.3429, 0, 0.9394, 0, 1.1, 0)
+shape = SubResource("Shape_13")
+
+[node name="StoneBlockNW" type="StaticBody3D" parent="Arena/Cover/Medium"]
+position = Vector3(-18.5, 0, -12.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Medium/StoneBlockNW"]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 0, 1.1, 0)
+mesh = SubResource("Mesh_38")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Medium/StoneBlockNW"]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 0, 1.1, 0)
+shape = SubResource("Shape_13")
+
+[node name="StoneBlockSE" type="StaticBody3D" parent="Arena/Cover/Medium"]
+position = Vector3(18.5, 0, 12.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Medium/StoneBlockSE"]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 0, 1.1, 0)
+mesh = SubResource("Mesh_38")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Medium/StoneBlockSE"]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 0, 1.1, 0)
+shape = SubResource("Shape_13")
+
+[node name="StoneBlockSW" type="StaticBody3D" parent="Arena/Cover/Medium"]
+position = Vector3(-18.5, 0, 12.5)
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Medium/StoneBlockSW"]
+transform = Transform3D(0.9394, 0, -0.3429, 0, 1, 0, 0.3429, 0, 0.9394, 0, 1.1, 0)
+mesh = SubResource("Mesh_38")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Medium/StoneBlockSW"]
+transform = Transform3D(0.9394, 0, -0.3429, 0, 1, 0, 0.3429, 0, 0.9394, 0, 1.1, 0)
+shape = SubResource("Shape_13")
+
+[node name="ClayFlankNE" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(7, 0, -19.5)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayFlankNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_39")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayFlankNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Shape_14")
+
+[node name="ClayFlankNW" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(-7, 0, -19.5)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayFlankNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_39")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayFlankNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Shape_14")
+
+[node name="ClayFlankSE" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(7, 0, 19.5)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayFlankSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_39")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayFlankSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Shape_14")
+
+[node name="ClayFlankSW" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(-7, 0, 19.5)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayFlankSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("Mesh_39")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayFlankSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Shape_14")
+
+[node name="ClayStepEast" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(11, 0, 0)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayStepEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("Mesh_40")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayStepEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_15")
+
+[node name="ClayStepWest" type="StaticBody3D" parent="Arena/Cover/Low"]
+position = Vector3(-11, 0, 0)
+script = ExtResource("4_breakable")
+
+[node name="Block" type="MeshInstance3D" parent="Arena/Cover/Low/ClayStepWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("Mesh_40")
+
+[node name="BlockShape" type="CollisionShape3D" parent="Arena/Cover/Low/ClayStepWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Shape_15")
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="SpawnSouth" type="Marker3D" parent="Spawns"]
+position = Vector3(0, 0, 22)
+
+[node name="SpawnNorth" type="Marker3D" parent="Spawns"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -22)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 0, 22)
+
+[node name="DummyLeft" parent="." instance=ExtResource("2_dummy")]
+position = Vector3(-3, 0, -2)
+
+[node name="DummyRight" parent="." instance=ExtResource("2_dummy")]
+position = Vector3(3, 0, -2)
+
+[node name="DummyBack" parent="." instance=ExtResource("2_dummy")]
+position = Vector3(0, 0, -9)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="MatchManager" type="Node" parent="."]
+script = ExtResource("5_match")

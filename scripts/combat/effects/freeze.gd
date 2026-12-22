@@ -25,7 +25,7 @@ func on_added(target: Node) -> void:
 	mesh.size = Vector3(1.3, 2.3, 1.3)
 	_ice = MeshInstance3D.new()
 	_ice.mesh = mesh
-	_ice.material_override = Vfx.glow_material(Vfx.ICE, 0.45)
+	_ice.material_override = Vfx.ice_material(0.5)
 	_ice.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	target.add_child(_ice)
 	_ice.position = Vector3.UP * 1.15

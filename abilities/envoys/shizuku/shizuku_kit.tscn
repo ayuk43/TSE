@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/shizuku/shizuku_moves.gd" id="2_moves"]
+
+[node name="ShizukuKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Pulse Palm"
+description = "Water-coated palm strikes; the last heals you 5%."
+icon = &"fist"
+style = &"pulse"
+combo_damage = Array[float]([9.0, 9.0, 14.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 1.4
+
+[node name="MendingStream" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Mending Stream"
+description = "A beam of water at the enemy in front, 18 damage."
+icon = &"wave"
+technique = &"mending_stream"
+damage = 18.0
+cooldown_time = 3.0
+reach = 14.0
+duration = 0.0
+amount = 0.0
+
+[node name="CleansingWave" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Cleansing Wave"
+description = "A wave that pushes the enemy back and washes Burn, slows and stuns off you."
+icon = &"wave"
+technique = &"cleansing_wave"
+damage = 24.0
+cooldown_time = 3.0
+reach = 7.0
+duration = 0.0
+amount = 0.0
+
+[node name="ChiBlockTouch" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Chi Block Touch"
+description = "Glowing hands strike pressure points: the enemy can't use skills for 1.5 s."
+icon = &"burst"
+technique = &"chi_block_touch"
+damage = 12.0
+cooldown_time = 5.0
+reach = 1.6
+duration = 1.5
+amount = 0.0
+
+[node name="RenewalPool" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Renewal Pool"
+description = "A glowing pool that heals you 4% a second for 3 s while you stand in it."
+icon = &"shield"
+technique = &"renewal_pool"
+damage = 0.0
+cooldown_time = 8.0
+reach = 3.0
+duration = 3.0
+amount = 0.04
+
+[node name="TideStep" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Tide Step"
+description = "A quick water step that also heals 3%."
+icon = &"slide"
+technique = &"tide_step"
+damage = 0.0
+cooldown_time = 2.0
+reach = 4.5
+duration = 0.0
+amount = 0.03
+
+[node name="SpringOfLife" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Spring of Life"
+description = "A burst of healing water: heals you 40% and hurts enemies nearby."
+icon = &"column"
+technique = &"spring_of_life"
+damage = 30.0
+cooldown_time = 0.0
+reach = 4.0
+duration = 0.0
+amount = 0.4
+
+[node name="LivingWater" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Living Water"
+description = "After 3 s without taking damage, you regain 2% health a second."
+icon = &"shield"
+technique = &"living_water"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 3.0
+amount = 0.02

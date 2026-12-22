@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/zahid/zahid_moves.gd" id="2_moves"]
+
+[node name="ZahidKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Sand Lash"
+description = "Sand whips; the last throws sand in the enemy's eyes."
+icon = &"fist"
+style = &"sand"
+combo_damage = Array[float]([9.0, 9.0, 15.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 2.0
+
+[node name="SandBlast" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Sand Blast"
+description = "A burst of sand that blinds the enemy for 1 s."
+icon = &"orb"
+technique = &"sand_blast"
+damage = 18.0
+cooldown_time = 3.0
+reach = 16.0
+duration = 1.0
+amount = 0.0
+
+[node name="DuneWave" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Dune Wave"
+description = "A wave of sand that knocks the enemy down."
+icon = &"wave"
+technique = &"dune_wave"
+damage = 26.0
+cooldown_time = 3.0
+reach = 10.0
+duration = 0.0
+amount = 0.0
+
+[node name="QuicksandPit" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Quicksand Pit"
+description = "A pit that slows 50%; anyone still in it after 1 s is held for 1 s."
+icon = &"vortex"
+technique = &"quicksand_pit"
+damage = 10.0
+cooldown_time = 5.0
+reach = 2.0
+duration = 3.0
+amount = 0.5
+
+[node name="SandVeil" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Sand Veil"
+description = "A small sandstorm around you for 3 s; enemies inside lose track of you."
+icon = &"tornado"
+technique = &"sand_veil"
+damage = 0.0
+cooldown_time = 7.0
+reach = 4.0
+duration = 3.0
+amount = 0.0
+
+[node name="SandSail" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Sand Sail"
+description = "Glide fast across the floor on a sheet of sand."
+icon = &"slide"
+technique = &"sand_sail"
+damage = 0.0
+cooldown_time = 2.0
+reach = 8.0
+duration = 0.0
+amount = 0.0
+
+[node name="DesertTempest" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Desert Tempest"
+description = "An arena-wide sandstorm for 6 s: you are invisible except for your footprints."
+icon = &"tornado"
+technique = &"desert_tempest"
+damage = 45.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 6.0
+amount = 0.0
+
+[node name="ShiftingSands" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Shifting Sands"
+description = "Your dashes leave sand trails that slow enemies 15%."
+icon = &"slide"
+technique = &"shifting_sands"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 3.0
+amount = 0.85

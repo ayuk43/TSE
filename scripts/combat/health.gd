@@ -10,7 +10,7 @@ signal died
 @export var max_health: float = 100.0
 
 var current: float = 0.0
-## Extra hit points on top of health, used up first (e.g. Gorran's Bedrock).
+## Extra hit points on top of health, used up first (e.g. Daichi's Bedrock).
 var shield: float = 0.0
 var is_dead: bool:
 	get:

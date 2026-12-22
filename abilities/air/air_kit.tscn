@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://abilities/air/air_combo.gd" id="1_air_combo"]
+[ext_resource type="Script" path="res://abilities/air/air_slice.gd" id="2_air_slice"]
+[ext_resource type="Script" path="res://abilities/air/tornado.gd" id="3_tornado"]
+[ext_resource type="Script" path="res://abilities/air/air_vortex.gd" id="4_air_vortex"]
+[ext_resource type="Script" path="res://abilities/air/double_jump_glide.gd" id="5_double_jump_glide"]
+[ext_resource type="Script" path="res://abilities/air/air_sphere.gd" id="6_air_sphere"]
+[ext_resource type="Script" path="res://abilities/air/vacuum_pull.gd" id="7_vacuum_pull"]
+[ext_resource type="Script" path="res://abilities/air/tailwind.gd" id="8_tailwind"]
+
+[node name="AirKit" type="Node"]
+
+[node name="AirCombo" type="Node" parent="."]
+script = ExtResource("1_air_combo")
+slot = 0
+move_name = "Air Blasts"
+description = "Very fast blasts of air with light knockback."
+icon = &"fist"
+
+[node name="AirSlice" type="Node" parent="."]
+script = ExtResource("2_air_slice")
+slot = 2
+move_name = "Air Slice"
+description = "A thin, very fast blade of wind."
+icon = &"slice"
+
+[node name="Tornado" type="Node" parent="."]
+script = ExtResource("3_tornado")
+slot = 3
+move_name = "Tornado"
+description = "A tornado travels forward, lifts the enemy and throws them."
+icon = &"tornado"
+
+[node name="AirVortex" type="Node" parent="."]
+script = ExtResource("4_air_vortex")
+slot = 4
+move_name = "Air Vortex"
+description = "A whirlwind that sends enemy projectiles back at them."
+icon = &"vortex"
+
+[node name="DoubleJumpGlide" type="Node" parent="."]
+script = ExtResource("5_double_jump_glide")
+slot = 5
+move_name = "Double Jump + Glide"
+description = "A wind-powered second jump, then a slow glide (Space rises)."
+icon = &"glide"
+
+[node name="AirSphere" type="Node" parent="."]
+script = ExtResource("6_air_sphere")
+slot = 6
+move_name = "Air Sphere"
+description = "A giant sphere of wind blasts everyone far away."
+icon = &"sphere"
+
+[node name="VacuumPull" type="Node" parent="."]
+script = ExtResource("7_vacuum_pull")
+slot = 8
+move_name = "Vacuum Pull"
+description = "Suck the air in toward you, dragging enemies in front right up to you."
+icon = &"vortex"
+
+[node name="Tailwind" type="Node" parent="."]
+script = ExtResource("8_tailwind")
+slot = 9
+move_name = "Tailwind"
+description = "The wind carries you: run much faster for a few seconds."
+icon = &"dash"

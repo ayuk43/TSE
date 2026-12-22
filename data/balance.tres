@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Balance" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/balance/balance.gd" id="1_balance"]
+[ext_resource type="Script" path="res://scripts/balance/fire_balance.gd" id="2_fire"]
+[ext_resource type="Script" path="res://scripts/balance/water_balance.gd" id="3_water"]
+[ext_resource type="Script" path="res://scripts/balance/earth_balance.gd" id="4_earth"]
+[ext_resource type="Script" path="res://scripts/balance/air_balance.gd" id="5_air"]
+
+[sub_resource type="Resource" id="Fire"]
+script = ExtResource("2_fire")
+
+[sub_resource type="Resource" id="Water"]
+script = ExtResource("3_water")
+
+[sub_resource type="Resource" id="Earth"]
+script = ExtResource("4_earth")
+
+[sub_resource type="Resource" id="Air"]
+script = ExtResource("5_air")
+
+[resource]
+script = ExtResource("1_balance")
+fire = SubResource("Fire")
+water = SubResource("Water")
+earth = SubResource("Earth")
+air = SubResource("Air")
+ultimate_energy = 100.0
+energy_gain_multiplier = 1.5

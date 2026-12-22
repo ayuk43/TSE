@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://abilities/envoys/lumi/lumi_kit.tscn" id="2_moves"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Lumi Spiritveil"
+title = "the Wanderer"
+element = 3
+role = "Trickster"
+sub_element = "Spirit projection"
+outfit_colors = Array[Color]([Color(0.7, 0.6, 0.95, 1), Color(0.3, 0.25, 0.45, 1)])
+own_body_numbers = true
+max_health = 100.0
+move_speed = 6.6
+moves_scene = ExtResource("2_moves")
+energy_per_damage_dealt = 0.5
+energy_per_damage_taken = 0.25

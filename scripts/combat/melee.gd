@@ -11,7 +11,8 @@ const WALL_MASK: int = 1        ## Physics layer "World".
 
 ## Everything that can be hit inside a sphere, except `exclude_body`, and except
 ## targets hidden behind a wall or block as seen from `line_from`.
-static func find_targets(exclude_body: CollisionObject3D, center: Vector3, radius: float, line_from: Vector3) -> Array[Node3D]:
+## Set `through_walls` for attacks that come up out of the ground (no line of sight needed).
+static func find_targets(exclude_body: CollisionObject3D, center: Vector3, radius: float, line_from: Vector3, through_walls: bool = false) -> Array[Node3D]:
 	var space: PhysicsDirectSpaceState3D = exclude_body.get_world_3d().direct_space_state
 	var sphere := SphereShape3D.new()
 	sphere.radius = radius
@@ -25,6 +26,9 @@ static func find_targets(exclude_body: CollisionObject3D, center: Vector3, radiu
 	for result: Dictionary in space.intersect_shape(query, 32):
 		var target: Node3D = result.collider as Node3D
 		if target == null or target == exclude_body or target in found or not target.has_method("receive_hit"):
+			continue
+		if through_walls:
+			found.append(target)
 			continue
 		var ray := PhysicsRayQueryParameters3D.create(line_from, target.global_position + Vector3.UP * 1.0, WALL_MASK)
 		var blocker: Dictionary = space.intersect_ray(ray)

@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://abilities/fire/fire_combo.gd" id="1_fire_combo"]
+[ext_resource type="Script" path="res://abilities/fire/fire_whip.gd" id="2_fire_whip"]
+[ext_resource type="Script" path="res://abilities/fire/big_fireball.gd" id="3_big_fireball"]
+[ext_resource type="Script" path="res://abilities/fire/fire_burst.gd" id="4_fire_burst"]
+[ext_resource type="Script" path="res://abilities/fire/jet_dash.gd" id="5_jet_dash"]
+[ext_resource type="Script" path="res://abilities/fire/lightning_strike.gd" id="6_lightning_strike"]
+[ext_resource type="Script" path="res://abilities/fire/fire_stream.gd" id="7_fire_stream"]
+[ext_resource type="Script" path="res://abilities/fire/flame_wheel.gd" id="8_flame_wheel"]
+
+[node name="FireKit" type="Node"]
+
+[node name="FireCombo" type="Node" parent="."]
+script = ExtResource("1_fire_combo")
+slot = 0
+move_name = "Fire Blasts"
+description = "Each combo hit throws a small fire blast. The last one explodes."
+icon = &"fist"
+
+[node name="FireWhip" type="Node" parent="."]
+script = ExtResource("2_fire_whip")
+slot = 2
+move_name = "Fire Whip"
+description = "A long whip of flame swept across everything in front."
+icon = &"whip"
+
+[node name="BigFireball" type="Node" parent="."]
+script = ExtResource("3_big_fireball")
+slot = 3
+move_name = "Big Fireball"
+description = "Charge a huge fireball, then throw it. Explodes on impact."
+icon = &"orb"
+
+[node name="FireBurst" type="Node" parent="."]
+script = ExtResource("4_fire_burst")
+slot = 4
+move_name = "Fire Burst"
+description = "Fire explodes all around you and throws enemies back."
+icon = &"burst"
+
+[node name="JetDash" type="Node" parent="."]
+script = ExtResource("5_jet_dash")
+slot = 5
+move_name = "Jet Dash"
+description = "Fire jets blast you forward, then you hover briefly (Space climbs)."
+icon = &"dash"
+
+[node name="LightningStrike" type="Node" parent="."]
+script = ExtResource("6_lightning_strike")
+slot = 6
+move_name = "Lightning Strike"
+description = "Charge 1 s, then lightning strikes the enemy in front for huge damage."
+icon = &"bolt"
+
+[node name="FireStream" type="Node" parent="."]
+script = ExtResource("7_fire_stream")
+slot = 8
+move_name = "Fire Stream"
+description = "A roaring stream of flame pours out for a moment, burning everyone in front."
+icon = &"wave"
+
+[node name="FlameWheel" type="Node" parent="."]
+script = ExtResource("8_flame_wheel")
+slot = 9
+move_name = "Flame Wheel"
+description = "Kick a spinning wheel of fire that rolls along the ground, burning all it passes."
+icon = &"orb"

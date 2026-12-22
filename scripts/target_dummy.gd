@@ -29,6 +29,7 @@ var _since_hit: float = 0.0
 
 func _ready() -> void:
 	_home = global_position
+	add_to_group(&"hittable")  # Aim help looks for these.
 	# Each dummy gets its own material, so flashing one doesn't flash them all.
 	_material = StandardMaterial3D.new()
 	_material.albedo_color = base_color

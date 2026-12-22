@@ -14,6 +14,12 @@ var is_secondary: bool = false
 ## Element of the attack (CharacterLook.Element), or -1 for none. Filled in from
 ## the attacker automatically. Fire melts ice; water washes off Burn.
 var element: int = -1
+## Damage from an elemental reaction (Steam Burst...). Can't start another one.
+var is_reaction: bool = false
+## What made it, for special rules (e.g. &"lava": Heat Core ignores it).
+var tag: StringName = &""
+## A close-range blow (combo hit, lunge, dive kick...): causes hit-stop.
+var is_melee: bool = false
 
 
 func _init(p_damage: float = 0.0, p_attacker: Node3D = null, p_knockback: Vector3 = Vector3.ZERO) -> void:
@@ -29,7 +35,16 @@ static func deliver(target: Node, hit: Hit) -> float:
 		return 0.0
 	if hit.element < 0 and is_instance_valid(hit.attacker) and "stats" in hit.attacker and hit.attacker.stats:
 		hit.element = hit.attacker.stats.element
+	if is_instance_valid(hit.attacker) and hit.attacker.has_method("outgoing_damage_factor"):
+		hit.damage *= hit.attacker.outgoing_damage_factor(target, hit)
+	# Element matchups (Water > Fire > Air > Earth > Water).
+	if not hit.is_reaction and hit.element >= 0 and "stats" in target and target.stats is FighterStats:
+		var tuning: CombatTuning = CombatTuning.shared()
+		if tuning:
+			hit.damage *= tuning.matchup_factor(hit.element, target.stats.element)
 	var dealt: float = target.receive_hit(hit)
+	if dealt > 0.0 and not hit.is_reaction and not hit.is_damage_over_time and hit.element >= 0:
+		ElementReactions.on_element_hit(target as Node3D, hit)
 	if dealt > 0.0 and is_instance_valid(hit.attacker) and hit.attacker.has_method("on_hit_landed"):
 		hit.attacker.on_hit_landed(dealt, target, hit)
 	return dealt

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/projectile.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="Shape_blade"]
+radius = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_air"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.95, 0.97, 1, 0.75)
+
+[sub_resource type="BoxMesh" id="Mesh_blade"]
+material = SubResource("Mat_air")
+size = Vector3(1.0, 0.06, 0.35)
+
+[node name="WindBlade" type="Area3D"]
+collision_layer = 0
+collision_mask = 13
+script = ExtResource("1_script")
+speed = 28.0
+damage = 18.0
+lifetime = 0.6
+explosion_radius = 0.0
+push = 1.0
+impact_color = Color(0.95, 0.97, 1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_blade")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_blade")

@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://abilities/earth/earth_combo.gd" id="1_earth_combo"]
+[ext_resource type="Script" path="res://abilities/earth/earth_column.gd" id="2_earth_column"]
+[ext_resource type="Script" path="res://abilities/earth/boulder_throw.gd" id="3_boulder_throw"]
+[ext_resource type="Script" path="res://abilities/earth/earth_wall.gd" id="4_earth_wall"]
+[ext_resource type="Script" path="res://abilities/earth/earth_surf.gd" id="5_earth_surf"]
+[ext_resource type="Script" path="res://abilities/earth/earthquake.gd" id="6_earthquake"]
+[ext_resource type="Script" path="res://abilities/earth/rock_barrage.gd" id="7_rock_barrage"]
+[ext_resource type="Script" path="res://abilities/earth/earth_grip.gd" id="8_earth_grip"]
+
+[node name="EarthKit" type="Node"]
+
+[node name="EarthCombo" type="Node" parent="."]
+script = ExtResource("1_earth_combo")
+slot = 0
+move_name = "Rock Punches"
+description = "Each punch hurls a stone chunk. The last one bursts."
+icon = &"fist"
+
+[node name="EarthColumn" type="Node" parent="."]
+script = ExtResource("2_earth_column")
+slot = 2
+move_name = "Earth Column"
+description = "A stone pillar bursts up under the enemy and launches them."
+icon = &"column"
+
+[node name="BoulderThrow" type="Node" parent="."]
+script = ExtResource("3_boulder_throw")
+slot = 3
+move_name = "Boulder Throw"
+description = "Rip a boulder from the floor and hurl it. Shatters on impact."
+icon = &"boulder"
+
+[node name="EarthWall" type="Node" parent="."]
+script = ExtResource("4_earth_wall")
+slot = 4
+move_name = "Earth Wall"
+description = "A stone wall rises in front. Blocks attacks until it breaks."
+icon = &"wall"
+
+[node name="EarthSurf" type="Node" parent="."]
+script = ExtResource("5_earth_surf")
+slot = 5
+move_name = "Earth Surf"
+description = "Hold to ride a stone slab up a ridge of rock rising from the ground. Steer with WASD."
+icon = &"surf"
+
+[node name="Earthquake" type="Node" parent="."]
+script = ExtResource("6_earthquake")
+slot = 6
+move_name = "Earthquake"
+description = "Everyone on the ground nearby is damaged and stunned."
+icon = &"quake"
+
+[node name="RockBarrage" type="Node" parent="."]
+script = ExtResource("7_rock_barrage")
+slot = 8
+move_name = "Rock Barrage"
+description = "Jagged rocks tear out of the ground around you and fly one after another."
+icon = &"boulder"
+
+[node name="EarthGrip" type="Node" parent="."]
+script = ExtResource("8_earth_grip")
+slot = 9
+move_name = "Earth Grip"
+description = "Two jaws of rock burst up and clamp the enemy, holding them in place."
+icon = &"spike"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FighterStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://abilities/water/water_kit.tscn" id="2_moves"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Mizuki Shiranami"
+title = "the Tide Empress"
+element = 1
+role = "Controller / Healer"
+max_health = 120.0
+move_speed = 6.0
+body_scale = 1.0
+moves_scene = ExtResource("2_moves")
+energy_per_damage_dealt = 0.5
+energy_per_damage_taken = 0.25

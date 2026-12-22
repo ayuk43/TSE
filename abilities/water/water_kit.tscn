@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://abilities/water/water_combo.gd" id="1_water_combo"]
+[ext_resource type="Script" path="res://abilities/water/ice_spikes.gd" id="2_ice_spikes"]
+[ext_resource type="Script" path="res://abilities/water/freezing_wave.gd" id="3_freezing_wave"]
+[ext_resource type="Script" path="res://abilities/water/water_shield.gd" id="4_water_shield"]
+[ext_resource type="Script" path="res://abilities/water/ice_slide.gd" id="5_ice_slide"]
+[ext_resource type="Script" path="res://abilities/water/octopus_form.gd" id="6_octopus_form"]
+[ext_resource type="Script" path="res://abilities/water/geyser.gd" id="7_geyser"]
+[ext_resource type="Script" path="res://abilities/water/healing_water.gd" id="8_healing_water"]
+
+[node name="WaterKit" type="Node"]
+
+[node name="WaterCombo" type="Node" parent="."]
+script = ExtResource("1_water_combo")
+slot = 0
+move_name = "Water Whips"
+description = "Water whips that reach a few metres. The last hit soaks (slows)."
+icon = &"fist"
+
+[node name="IceSpikes" type="Node" parent="."]
+script = ExtResource("2_ice_spikes")
+slot = 2
+move_name = "Ice Spikes"
+description = "A fan of ice spikes. Each hit slows the target."
+icon = &"spike"
+
+[node name="FreezingWave" type="Node" parent="."]
+script = ExtResource("3_freezing_wave")
+slot = 3
+move_name = "Freezing Wave"
+description = "A wave rolls forward and freezes whoever it reaches in ice."
+icon = &"wave"
+
+[node name="WaterShield" type="Node" parent="."]
+script = ExtResource("4_water_shield")
+slot = 4
+move_name = "Water Shield"
+description = "A water bubble that blocks projectiles and softens melee hits."
+icon = &"shield"
+
+[node name="IceSlide" type="Node" parent="."]
+script = ExtResource("5_ice_slide")
+slot = 5
+move_name = "Ice Slide"
+description = "Hold to ride a track of ice that climbs into the air. Steer with WASD."
+icon = &"slide"
+
+[node name="OctopusForm" type="Node" parent="."]
+script = ExtResource("6_octopus_form")
+slot = 6
+move_name = "Octopus Form"
+description = "Eight water tentacles lash everything around you while you heal."
+icon = &"tentacle"
+
+[node name="Geyser" type="Node" parent="."]
+script = ExtResource("7_geyser")
+slot = 8
+move_name = "Geyser"
+description = "The ground bubbles under the enemy, then a pillar of water throws them into the air."
+icon = &"column"
+
+[node name="HealingWater" type="Node" parent="."]
+script = ExtResource("8_healing_water")
+slot = 9
+move_name = "Healing Water"
+description = "Glowing water swirls around you and heals you over a few seconds."
+icon = &"shield"

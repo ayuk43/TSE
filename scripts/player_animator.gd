@@ -209,7 +209,7 @@ func _apply_punch() -> void:
 	var combo: BasicCombo = _player.combo
 	if not combo.is_swinging():
 		return
-	var land: float = combo.windup_time / combo.swing_length(combo.current_index)  # 0..1 point where it hits
+	var land: float = combo.windup() / combo.swing_length(combo.current_index)  # 0..1 point where it hits
 	var t: float = combo.swing_progress
 	var amount: float = smoothstep(0.0, land, t) if t < land else 1.0 - smoothstep(land, 1.0, t)
 
@@ -259,6 +259,13 @@ func _apply_action() -> void:
 			_torso.rotation.x -= 0.5 * amount
 			_reach_arm(_shoulder_r, _elbow_r, -0.8, 0.2, 0.3, amount)
 			_reach_arm(_shoulder_l, _elbow_l, -0.8, -0.2, 0.3, amount)
+		&"spin":  # A full spin with one leg kicked out (Cyclone Kick, Eye of the Storm).
+			_torso.rotation.y = TAU * smoothstep(0.0, 1.0, t)
+			_reach_arm(_shoulder_r, _elbow_r, 0.2, 1.3, 0.2, amount)
+			_reach_arm(_shoulder_l, _elbow_l, 0.2, -1.3, 0.2, amount)
+			_hip_r.rotation.x = lerpf(_hip_r.rotation.x, 1.3, amount)
+			_knee_r.rotation.x = lerpf(_knee_r.rotation.x, -0.15, amount)
+			_ankle_r.rotation.x = -(_hip_r.rotation.x + _knee_r.rotation.x)
 		&"dive":  # Arms raised on the way up, knees tucked.
 			_reach_arm(_shoulder_r, _elbow_r, 2.8, 0.3, 0.1, amount)
 			_reach_arm(_shoulder_l, _elbow_l, 2.8, -0.3, 0.1, amount)

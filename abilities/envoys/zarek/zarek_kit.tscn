@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/zarek/zarek_moves.gd" id="2_moves"]
+
+[node name="ZarekKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Spark Jab"
+description = "Fast electric jabs; the last hit stuns for 0.3 s."
+icon = &"fist"
+style = &"spark"
+combo_damage = Array[float]([9.0, 9.0, 15.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 1.4
+
+[node name="LightningBolt" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Lightning Bolt"
+description = "Stand still and charge for 0.6 s, then lightning hits the enemy in front instantly."
+icon = &"bolt"
+technique = &"lightning_bolt"
+damage = 30.0
+cooldown_time = 3.5
+reach = 22.0
+duration = 0.6
+amount = 0.0
+
+[node name="ThunderPalm" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Thunder Palm"
+description = "A crackling palm that knocks the enemy back and drains 10 of their energy."
+icon = &"burst"
+technique = &"thunder_palm"
+damage = 28.0
+cooldown_time = 3.0
+reach = 1.3
+duration = 0.0
+amount = 10.0
+
+[node name="ChainLightning" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Chain Lightning"
+description = "Lightning that jumps between up to 3 enemies or created objects."
+icon = &"bolt"
+technique = &"chain_lightning"
+damage = 16.0
+cooldown_time = 5.0
+reach = 16.0
+duration = 0.0
+amount = 3.0
+
+[node name="RedirectStance" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "Redirect Stance"
+description = "A 1 s stance: catches enemy projectiles and fires them back as lightning for 1.5x damage."
+icon = &"shield"
+technique = &"redirect_stance"
+damage = 0.0
+cooldown_time = 6.0
+reach = 0.0
+duration = 1.0
+amount = 1.5
+
+[node name="StaticBlink" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Static Blink"
+description = "A short flash-teleport of 5 m."
+icon = &"dash"
+technique = &"static_blink"
+damage = 0.0
+cooldown_time = 2.0
+reach = 5.0
+duration = 0.0
+amount = 0.0
+
+[node name="ThunderJudgement" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Thunder Judgement"
+description = "Six lightning bolts strike the enemy's position from the sky over 3 s."
+icon = &"bolt"
+technique = &"thunder_judgement"
+damage = 10.0
+cooldown_time = 0.0
+reach = 25.0
+duration = 3.0
+amount = 6.0
+
+[node name="Overcharge" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Overcharge"
+description = "Lightning on a Soaked or frozen enemy also stuns them for 0.5 s."
+icon = &"bolt"
+technique = &"overcharge"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 0.0
+amount = 0.0

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FighterStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="1_stats"]
+[ext_resource type="PackedScene" path="res://abilities/envoys/zahid/zahid_kit.tscn" id="2_moves"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Zahid Duneveil"
+title = "the Sandstorm"
+element = 0
+role = "Ambusher"
+sub_element = "Sand"
+outfit_colors = Array[Color]([Color(0.88, 0.78, 0.55, 1), Color(0.95, 0.93, 0.88, 1)])
+own_body_numbers = true
+max_health = 125.0
+move_speed = 6.6
+moves_scene = ExtResource("2_moves")
+energy_per_damage_dealt = 0.5
+energy_per_damage_taken = 0.25

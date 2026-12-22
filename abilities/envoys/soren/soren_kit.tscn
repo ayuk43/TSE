@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/moves/envoy_combo.gd" id="1_combo"]
+[ext_resource type="Script" path="res://abilities/envoys/soren/soren_moves.gd" id="2_moves"]
+
+[node name="SorenKit" type="Node"]
+
+[node name="Combo" type="Node" parent="."]
+script = ExtResource("1_combo")
+slot = 0
+move_name = "Sky Palm"
+description = "Fast palm strikes of air; the same on the ground or in the air."
+icon = &"fist"
+style = &"sky"
+combo_damage = Array[float]([8.0, 8.0, 14.0])
+combo_push = Array[float]([1.0, 1.0, 4.0])
+combo_reach = 1.4
+
+[node name="AirLance" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 2
+move_name = "Air Lance"
+description = "A long, thin spear of compressed air."
+icon = &"slice"
+technique = &"air_lance"
+damage = 20.0
+cooldown_time = 2.5
+reach = 26.0
+duration = 0.0
+amount = 0.0
+
+[node name="DiveBomb" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 3
+move_name = "Dive Bomb"
+description = "A spinning dive onto the enemy that knocks them down (from the ground you hop up first)."
+icon = &"quake"
+technique = &"dive_bomb"
+damage = 28.0
+cooldown_time = 3.0
+reach = 3.0
+duration = 0.0
+amount = 0.0
+
+[node name="VacuumPocket" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 8
+move_name = "Vacuum Pocket"
+description = "Thin air around the enemy for 2 s: 30% slower and loses 15 energy."
+icon = &"vortex"
+technique = &"vacuum_pocket"
+damage = 10.0
+cooldown_time = 5.0
+reach = 14.0
+duration = 2.0
+amount = 0.7
+
+[node name="TrueFlight" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 4
+move_name = "True Flight"
+description = "Fly freely for 5 s, up to 8 m high (Space climbs)."
+icon = &"glide"
+technique = &"true_flight"
+damage = 0.0
+cooldown_time = 7.0
+reach = 8.0
+duration = 5.0
+amount = 0.0
+
+[node name="AirSkip" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 5
+move_name = "Air Skip"
+description = "A quick dash; in the air you can skip up to 3 times in a row."
+icon = &"dash"
+technique = &"air_skip"
+damage = 0.0
+cooldown_time = 1.5
+reach = 4.0
+duration = 0.0
+amount = 3.0
+
+[node name="SkySovereign" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 6
+move_name = "Sky Sovereign"
+description = "Rise above the arena and rain air spears down for 6 s."
+icon = &"tornado"
+technique = &"sky_sovereign"
+damage = 8.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 6.0
+amount = 0.0
+
+[node name="Weightless" type="Node" parent="."]
+script = ExtResource("2_moves")
+slot = 7
+move_name = "Weightless"
+description = "Falls slowly and deals 10% more damage while in the air."
+icon = &"glide"
+technique = &"weightless"
+damage = 0.0
+cooldown_time = 0.0
+reach = 0.0
+duration = 0.0
+amount = 0.1

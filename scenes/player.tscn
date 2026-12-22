@@ -3,10 +3,14 @@
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
 [ext_resource type="Script" path="res://scripts/player_animator.gd" id="3_animator"]
 [ext_resource type="Script" path="res://scripts/character_look.gd" id="4_look"]
-[ext_resource type="Resource" path="res://data/fighters/ryn.tres" id="5_stats"]
-[ext_resource type="Resource" path="res://data/fighters/gorran.tres" id="11_gorran"]
+[ext_resource type="Resource" path="res://characters/homura/homura.tres" id="5_stats"]
+[ext_resource type="Resource" path="res://characters/daichi/daichi.tres" id="11_daichi"]
 [ext_resource type="Script" path="res://scripts/fighter_stats.gd" id="12_stats_script"]
-[ext_resource type="Resource" path="res://characters/nerissa/nerissa.tres" id="13_nerissa"]
+[ext_resource type="Resource" path="res://characters/mizuki/mizuki.tres" id="13_mizuki"]
+[ext_resource type="Resource" path="res://characters/hayate/hayate.tres" id="14_hayate"]
+[ext_resource type="Resource" path="res://data/combat_tuning.tres" id="15_tuning"]
+[ext_resource type="PackedScene" path="res://assets/characters/x_bot/x_bot.fbx" id="16_xbot"]
+[ext_resource type="Script" path="res://scripts/character_animator.gd" id="17_animator"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="6_health"]
 [ext_resource type="Script" path="res://scripts/combat/energy.gd" id="7_energy"]
 [ext_resource type="Script" path="res://scripts/combat/cooldowns.gd" id="8_cooldowns"]
@@ -136,7 +140,8 @@ collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_script")
 stats = ExtResource("5_stats")
-training_roster = Array[ExtResource("12_stats_script")]([ExtResource("5_stats"), ExtResource("11_gorran"), ExtResource("13_nerissa")])
+tuning = ExtResource("15_tuning")
+training_roster = Array[ExtResource("12_stats_script")]([ExtResource("5_stats"), ExtResource("11_daichi"), ExtResource("13_mizuki"), ExtResource("14_hayate")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.9, 0)
@@ -168,6 +173,12 @@ shorts_material = SubResource("Mat_shorts")
 skin_material = SubResource("Mat_skin")
 hair_material = SubResource("Mat_hair")
 shoe_material = SubResource("Mat_shoe")
+
+[node name="XBot" parent="Model" instance=ExtResource("16_xbot")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CharacterAnimator" type="Node" parent="Model"]
+script = ExtResource("17_animator")
 
 [node name="Hips" type="Node3D" parent="Model"]
 position = Vector3(0, 0.92, 0)

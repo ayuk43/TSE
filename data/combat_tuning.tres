@@ -1,0 +1,121 @@
+[gd_resource type="Resource" script_class="CombatTuning" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat_tuning.gd" id="1_tuning"]
+[ext_resource type="Script" path="res://scripts/fighter_cooldowns.gd" id="2_cooldowns"]
+[ext_resource type="Script" path="res://scripts/envoy_tuning.gd" id="3_envoy"]
+[ext_resource type="Script" path="res://scripts/move_numbers.gd" id="4_numbers"]
+
+[sub_resource type="Resource" id="Daichi"]
+script = ExtResource("2_cooldowns")
+heavy = 3.0
+skill_1 = 4.0
+skill_2 = 5.0
+skill_3 = 7.0
+movement = 3.0
+
+[sub_resource type="Resource" id="Mizuki"]
+script = ExtResource("2_cooldowns")
+heavy = 3.0
+skill_1 = 3.0
+skill_2 = 6.0
+skill_3 = 8.0
+movement = 2.0
+
+[sub_resource type="Resource" id="Homura"]
+script = ExtResource("2_cooldowns")
+heavy = 3.5
+skill_1 = 2.5
+skill_2 = 5.5
+skill_3 = 6.5
+movement = 2.5
+
+[sub_resource type="Resource" id="Hayate"]
+script = ExtResource("2_cooldowns")
+heavy = 2.5
+skill_1 = 2.0
+skill_2 = 5.0
+skill_3 = 5.0
+movement = 1.5
+
+[sub_resource type="Resource" id="Shizuku_heavy"]
+script = ExtResource("4_numbers")
+damage = 24.0
+cooldown = 3.0
+reach = 7.0
+duration = 0.0
+amount = 0.0
+
+[sub_resource type="Resource" id="Shizuku_q"]
+script = ExtResource("4_numbers")
+damage = 18.0
+cooldown = 3.0
+reach = 14.0
+duration = 0.0
+amount = 0.0
+
+[sub_resource type="Resource" id="Shizuku_e"]
+script = ExtResource("4_numbers")
+damage = 12.0
+cooldown = 5.0
+reach = 1.6
+duration = 1.5
+amount = 0.0
+
+[sub_resource type="Resource" id="Shizuku_r"]
+script = ExtResource("4_numbers")
+damage = 0.0
+cooldown = 8.0
+reach = 3.0
+duration = 3.0
+amount = 0.04
+
+[sub_resource type="Resource" id="Shizuku_shift"]
+script = ExtResource("4_numbers")
+damage = 0.0
+cooldown = 2.0
+reach = 4.5
+duration = 0.0
+amount = 0.03
+
+[sub_resource type="Resource" id="Shizuku_ultimate"]
+script = ExtResource("4_numbers")
+damage = 30.0
+cooldown = 0.0
+reach = 4.0
+duration = 0.0
+amount = 0.4
+
+[sub_resource type="Resource" id="Shizuku_passive"]
+script = ExtResource("4_numbers")
+damage = 0.0
+cooldown = 0.0
+reach = 0.0
+duration = 3.0
+amount = 0.02
+
+[sub_resource type="Resource" id="Shizuku"]
+script = ExtResource("3_envoy")
+max_health = 130.0
+move_speed = 6.0
+basic_damage = 9.0
+basic_finisher = 14.0
+basic_push = 1.0
+finisher_push = 4.0
+basic_reach = 1.4
+basic_amount = 0.05
+heavy = SubResource("Shizuku_heavy")
+q = SubResource("Shizuku_q")
+e = SubResource("Shizuku_e")
+r = SubResource("Shizuku_r")
+shift = SubResource("Shizuku_shift")
+ultimate = SubResource("Shizuku_ultimate")
+passive = SubResource("Shizuku_passive")
+
+[resource]
+script = ExtResource("1_tuning")
+daichi = SubResource("Daichi")
+mizuki = SubResource("Mizuki")
+homura = SubResource("Homura")
+hayate = SubResource("Hayate")
+shizuku = SubResource("Shizuku")
+energy_gain_multiplier = 1.5

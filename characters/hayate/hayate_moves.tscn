@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://abilities/hayate/gale_cut.gd" id="1_basic"]
+[ext_resource type="Script" path="res://abilities/hayate/cyclone_kick.gd" id="2_heavy"]
+[ext_resource type="Script" path="res://abilities/hayate/razor_wind.gd" id="3_skill1"]
+[ext_resource type="Script" path="res://abilities/hayate/vortex_pull.gd" id="4_skill2"]
+[ext_resource type="Script" path="res://abilities/hayate/updraft.gd" id="5_skill3"]
+[ext_resource type="Script" path="res://abilities/hayate/zephyr_dash.gd" id="6_movement"]
+[ext_resource type="Script" path="res://abilities/hayate/eye_of_the_storm.gd" id="7_ultimate"]
+[ext_resource type="Script" path="res://abilities/hayate/tailwind.gd" id="8_passive"]
+[ext_resource type="PackedScene" path="res://abilities/hayate/wind_blade.tscn" id="9_blade"]
+
+[node name="HayateMoves" type="Node"]
+
+[node name="GaleCut" type="Node" parent="."]
+script = ExtResource("1_basic")
+slot = 0
+move_name = "Gale Cut"
+description = "Very fast cuts (8 / 8 / 14). The third hit sends out a short wind blade."
+damage = Array[float]([8.0, 8.0, 14.0])
+knockback = Array[float]([0.6, 0.6, 2.0])
+combo_speed = 1.4
+impact_color = Color(0.95, 0.97, 1, 1)
+blade_scene = ExtResource("9_blade")
+
+[node name="CycloneKick" type="Node" parent="."]
+script = ExtResource("2_heavy")
+slot = 1
+move_name = "Cyclone Kick"
+description = "A spinning kick that hits all around her for 24 and launches enemies into the air."
+damage = 24.0
+
+[node name="RazorWind" type="Node" parent="."]
+script = ExtResource("3_skill1")
+slot = 2
+move_name = "Razor Wind"
+description = "Three air blades in a fan, 18 damage each."
+blade_scene = ExtResource("9_blade")
+damage = 18.0
+
+[node name="VortexPull" type="Node" parent="."]
+script = ExtResource("4_skill2")
+slot = 3
+move_name = "Vortex Pull"
+description = "A small tornado pulls enemies to its centre for 2 s, 12 damage in total."
+damage = 12.0
+
+[node name="Updraft" type="Node" parent="."]
+script = ExtResource("5_skill3")
+slot = 4
+move_name = "Updraft"
+description = "Launches her high into the air; fly or glide for up to 3 s (hold Space to climb) and attack from above."
+
+[node name="ZephyrDash" type="Node" parent="."]
+script = ExtResource("6_movement")
+slot = 5
+move_name = "Zephyr Dash"
+description = "Two quick dashes (press Shift again) that pass through enemies, 6 damage each."
+damage = 6.0
+
+[node name="EyeOfTheStorm" type="Node" parent="."]
+script = ExtResource("7_ultimate")
+slot = 6
+move_name = "Eye of the Storm"
+description = "Traps the nearest enemy in front in a tornado for 3 s while she strikes 8 times for 8."
+energy_cost = 100.0
+damage_per_hit = 8.0
+
+[node name="Tailwind" type="Node" parent="."]
+script = ExtResource("8_passive")
+slot = 7
+move_name = "Tailwind"
+description = "Each hit gives 5% more move speed for 3 s, stacking up to 25%."

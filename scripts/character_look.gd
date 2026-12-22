@@ -19,6 +19,12 @@ const ELEMENT_COLORS: Dictionary = {
 	Element.AIR: [Color(0.93, 0.93, 0.95), Color(0.55, 0.58, 0.64)],
 }
 
+## Shirt / shorts colours that replace the element's (sub-element envoys).
+var custom_colors: Array[Color] = []:
+	set(value):
+		custom_colors = value
+		_apply()
+
 @export var element: Element = Element.FIRE:
 	set(value):
 		element = value
@@ -45,6 +51,9 @@ const ELEMENT_COLORS: Dictionary = {
 
 # This fighter's own copies, keyed by the shared original material.
 var _own: Dictionary = {}
+# The imported character's body and joint pieces (X Bot), tinted by element.
+var _model_body: StandardMaterial3D
+var _model_joints: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -56,13 +65,29 @@ func _ready() -> void:
 		var used: Material = mesh_instance.mesh.surface_get_material(0) if mesh_instance.mesh else null
 		if _own.has(used):
 			mesh_instance.material_override = _own[used]
+		elif mesh_instance.name.ends_with("Surface"):
+			_model_body = _make_model_material(0.55)
+			mesh_instance.material_override = _model_body
+		elif mesh_instance.name.ends_with("Joints"):
+			_model_joints = _make_model_material(0.4)
+			mesh_instance.material_override = _model_joints
 	_apply()
+
+
+func _make_model_material(roughness: float) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.roughness = roughness
+	return material
 
 
 func _apply() -> void:
 	if _own.is_empty():
 		return  # Not ready yet; _ready() calls this again.
-	var colors: Array = ELEMENT_COLORS[element]
+	var colors: Array = custom_colors if custom_colors.size() >= 2 else ELEMENT_COLORS[element]
+	if _model_body:
+		_model_body.albedo_color = colors[0]
+	if _model_joints:
+		_model_joints.albedo_color = colors[1]
 	_set_color(shirt_material, colors[0])
 	_set_color(shorts_material, colors[1])
 	_set_color(skin_material, skin_color)

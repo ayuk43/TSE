@@ -1,6 +1,6 @@
 class_name Soaked
 extends StatusEffect
-## Drenched by water: moves slower (15% by default). Nerissa's passive heals her
+## Drenched by water: moves slower (15% by default). Mizuki's passive heals her
 ## when she hits a Soaked target, and Glacier Snare freezes them for longer.
 
 var factor: float = 0.85  ## Speed multiplier (0.85 = 15% slower).

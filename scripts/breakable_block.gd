@@ -1,6 +1,6 @@
 class_name BreakableBlock
 extends StaticBody3D
-## A cover block that heavy smashes (Gorran's Mountain Breaker) can break.
+## A cover block that heavy smashes (Daichi's Mountain Breaker) can break.
 ## It disappears in a burst of rock, then rebuilds itself after respawn_delay
 ## seconds. If someone is standing where it would come back, it waits until
 ## the spot is clear, so nobody gets trapped inside it.
